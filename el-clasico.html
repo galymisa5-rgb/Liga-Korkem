@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Эль Класико — ЛИГА КӨРКЕМ</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Эль Класико Лиги Көркем: Реал против Барселоны. Составы команд.">
+<meta name="description" content="Эль Класико Лиги Көркем, 22 ноября: Барселона — Реал 7:1. Итог, составы и фото матча.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -196,6 +196,46 @@ body.is-admin .player:focus-visible{outline:2px solid var(--turf);outline-offset
 .add-player-btn{display:block;width:calc(100% - 24px);margin:4px 12px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--turf);
   background:rgba(206,243,92,.06);border:1px dashed var(--turf);border-radius:12px;padding:12px;cursor:pointer;}
 .add-player-btn:hover{background:rgba(206,243,92,.12);}
+.scoreboard{position:relative;margin:30px auto 8px;max-width:760px;padding:22px 12px 20px;border-radius:24px;overflow:hidden;
+  background:linear-gradient(180deg,#0d1730,#070d1e);border:1px solid #2a3f66;box-shadow:inset 0 0 0 6px rgba(255,255,255,.02),0 30px 80px -30px #000;}
+.scoreboard::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/9px 9px;pointer-events:none;}
+.sb-label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--turf);}
+.sb-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(6px,3vw,28px);margin-top:12px;}
+.sb-team{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;}
+.sb-team img{height:clamp(64px,20vw,120px);width:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6));}
+.sb-team span{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:clamp(13px,3.7vw,30px);letter-spacing:.03em;max-width:100%;white-space:nowrap;text-transform:uppercase;color:var(--ink-dim);}
+.sb-team.sb-win span{color:#fff;}
+.sb-short{display:none;}
+@media (max-width:480px){ .sb-long{display:none;} .sb-short{display:inline;} }
+.sb-team.sb-win img{animation:winGlow 2.4s ease-in-out infinite;}
+@keyframes winGlow{50%{filter:drop-shadow(0 0 22px rgba(237,187,0,.75)) drop-shadow(0 10px 24px rgba(0,0,0,.6));}}
+.sb-score{display:flex;align-items:center;gap:clamp(4px,2vw,14px);font-family:'Bebas Neue','Oswald',sans-serif;line-height:.9;}
+.sb-score b{font-weight:400;font-size:clamp(84px,26vw,210px);min-width:.62em;text-align:center;color:#ffd84d;
+  text-shadow:0 0 18px rgba(255,200,60,.85),0 0 46px rgba(255,170,0,.45);font-variant-numeric:tabular-nums;}
+.sb-score b:last-child{color:#e8eefc;text-shadow:0 0 14px rgba(200,220,255,.5);}
+.sb-score i{font-style:normal;font-size:clamp(60px,16vw,120px);color:rgba(255,255,255,.55);}
+.sb-winner{margin-top:10px;font-weight:800;font-size:clamp(14px,3.8vw,18px);letter-spacing:.12em;text-transform:uppercase;color:var(--barca-gold);}
+.sb-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.memories{margin-top:48px;text-align:center;}
+.memories h2{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:clamp(30px,7vw,46px);letter-spacing:.03em;margin:6px 0 4px;}
+.mem-sub{font-size:14px;color:var(--ink-dim);margin-bottom:16px;}
+.mem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.mem-grid button{position:relative;display:block;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#0b1b38;aspect-ratio:4/3;}
+.mem-grid button:first-child{grid-column:1/-1;}
+.mem-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s;}
+.mem-grid button:hover img{transform:scale(1.04);}
+.mem-grid button:focus-visible{outline:3px solid var(--turf);outline-offset:2px;}
+@media (min-width:760px){ .mem-grid{grid-template-columns:repeat(4,minmax(0,1fr));} .mem-grid button:first-child{grid-column:1/-1;aspect-ratio:16/8;} }
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(3,6,15,.96);display:flex;align-items:center;justify-content:center;}
+.lightbox[hidden]{display:none;}
+.lightbox img{max-width:100vw;max-height:calc(100vh - 90px);object-fit:contain;touch-action:pan-y;user-select:none;}
+.lb-btn{position:absolute;font:inherit;font-size:30px;line-height:1;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:52px;height:52px;cursor:pointer;}
+.lb-btn:hover{background:rgba(255,255,255,.2);}
+.lb-close{top:14px;right:14px;font-size:22px;}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%);}
+.lb-next{right:12px;top:50%;transform:translateY(-50%);}
+.lb-bar{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:14px;color:var(--ink-dim);}
+.lb-bar a{color:#0b1b38;background:var(--turf);font-weight:800;text-decoration:none;border-radius:12px;padding:10px 16px;}
 .foot{text-align:center;margin-top:40px;color:var(--ink-dim);font-size:12.5px;line-height:1.7;}
 .foot a{color:var(--turf);}
 
@@ -206,6 +246,7 @@ body.is-admin .player:focus-visible{outline:2px solid var(--turf);outline-offset
   .intro{display:none;}
   *,*::before,*::after{animation:none !important;transition:none !important;}
   .player{opacity:1;transform:none;}
+  .sb-confetti{display:none;}
 }
 </style>
 </head>
@@ -227,21 +268,26 @@ body.is-admin .player:focus-visible{outline:2px solid var(--turf);outline-offset
   </div>
 
   <header class="hero">
-    <div class="eyebrow">Главный матч сезона</div>
+    <div class="eyebrow">Главный матч сезона · сыгран</div>
     <h1 class="title">EL CLÁSICO</h1>
-    <p class="subtitle"><b>Реал</b> против <b>Барселоны</b> — два состава Лиги Көркем · 22 ноября · 22:30 · Air Arena</p>
+    <p class="subtitle"><b>Барселона</b> обыграла <b>Реал</b> · 22 ноября · Air Arena</p>
 
-    <div class="face">
-      <div class="club club-real">
-        <img class="shield" src="img/real-madrid.svg" alt="Герб Реала">
-        <div class="club-name">РЕАЛ</div>
+    <section class="scoreboard" aria-label="Итоговый счёт: Барселона 7, Реал 1">
+      <div class="sb-label">Итоговый счёт</div>
+      <div class="sb-row">
+        <div class="sb-team sb-win">
+          <img src="img/fc-barcelona.svg" alt="">
+          <span><span class="sb-long">Барселона</span><span class="sb-short">Барса</span></span>
+        </div>
+        <div class="sb-score" aria-hidden="true"><b id="sbBarca">7</b><i>:</i><b id="sbReal">1</b></div>
+        <div class="sb-team">
+          <img src="img/real-madrid.svg" alt="">
+          <span>Реал</span>
+        </div>
       </div>
-      <div class="vs">VS</div>
-      <div class="club club-barca">
-        <img class="shield" src="img/fc-barcelona.svg" alt="Герб Барселоны">
-        <div class="club-name">БАРСЕЛОНА</div>
-      </div>
-    </div>
+      <div class="sb-winner">🏆 Победа Барселоны</div>
+      <canvas class="sb-confetti" id="sbConfetti" aria-hidden="true"></canvas>
+    </section>
 
     <div class="ball-track" aria-hidden="true">
       <div class="ball">
@@ -249,14 +295,6 @@ body.is-admin .player:focus-visible{outline:2px solid var(--turf);outline-offset
       </div>
     </div>
 
-    <div class="eyebrow" id="cdLabel" style="margin-top:24px;">До дня матча</div>
-    <div class="countdown" id="countdown" aria-live="off">
-      <div class="cd"><b id="cdD">0</b><span>дней</span></div>
-      <div class="cd"><b id="cdH">0</b><span>часов</span></div>
-      <div class="cd"><b id="cdM">0</b><span>минут</span></div>
-      <div class="cd"><b id="cdS">0</b><span>секунд</span></div>
-    </div>
-    <div class="when" id="when"></div>
     <a class="venue" href="https://2gis.kz/astana/geo/70000001110439017/71.373244,51.077439" target="_blank" rel="noopener">
       <span class="venue-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span>
       <span class="venue-text"><b>Air Arena</b><small>Астана · открыть на карте 2ГИС</small></span>
@@ -297,10 +335,24 @@ body.is-admin .player:focus-visible{outline:2px solid var(--turf);outline-offset
     <ol class="roster" id="outList"></ol>
   </section>
 
+  <section class="memories" aria-labelledby="memTitle">
+    <div class="eyebrow">22 ноября · Air Arena</div>
+    <h2 id="memTitle">Воспоминания</h2>
+    <p class="mem-sub">Обе команды после матча. Нажмите на фото, чтобы открыть.</p>
+    <div class="mem-grid" id="memGrid"></div>
+  </section>
+
   <p class="foot">Фото игроков подтягиваются из карточек на главной странице.<br><a href="index.html">Вернуться на главную</a> · <button type="button" class="link-btn" id="adminLoginBtn">Вход для админа</button></p>
 </div>
 
 <datalist id="sitePlayersList"></datalist>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Фото матча">
+  <img id="lbImg" alt="">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующее фото">›</button>
+  <div class="lb-bar"><span id="lbCount"></span><a id="lbSave" download>⬇ Сохранить</a></div>
+</div>
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-title" id="sheetTitle"></div>
@@ -407,33 +459,67 @@ const hideIntro = ()=>intro.classList.add("done");
 setTimeout(hideIntro, 2700);
 document.addEventListener("click", hideIntro, {once:true});
 
-/* countdown */
-const KICKOFF = new Date(`${CLASICO_DATE}T${CLASICO_TIME || "00:00"}:00+05:00`);
-const MATCH_END = CLASICO_TIME
-  ? new Date(new Date(`${CLASICO_DATE}T${CLASICO_END}:00+05:00`).getTime() + (CLASICO_END <= CLASICO_TIME ? 86400000 : 0))
-  : new Date(`${CLASICO_DATE}T23:59:59+05:00`);
-const dateText = new Intl.DateTimeFormat("ru-RU",{timeZone:"Asia/Qyzylorda",weekday:"long",day:"numeric",month:"long"}).format(KICKOFF);
-document.getElementById("when").innerHTML = `<b>${dateText[0].toUpperCase()+dateText.slice(1)}</b> · `
-  + (CLASICO_TIME ? `<b>${CLASICO_TIME} — ${CLASICO_END}</b>` : "время начала уточняется");
-document.getElementById("cdLabel").textContent = CLASICO_TIME ? "До начала матча" : "До дня матча";
-function tick(){
-  const now = Date.now();
-  let s = Math.max(0, Math.floor((KICKOFF - now)/1000));
-  if(s===0){
-    const live = now <= MATCH_END;
-    document.getElementById("cdLabel").textContent = "";
-    document.getElementById("countdown").innerHTML = `<div class="cd" style="min-width:220px"><b>${live ? (CLASICO_TIME ? "ИДЁТ МАТЧ" : "МАТЧ СЕГОДНЯ") : "МАТЧ СЫГРАН"}</b><span>${CLASICO_TIME ? `${CLASICO_TIME} — ${CLASICO_END} · ` : ""}Air Arena</span></div>`;
-    if(live) setTimeout(tick, 30000); // switch to "played" when the match ends
-    return;
+/* final score: digits count up when the board is first shown, blaugrana confetti for the winner */
+const RESULT = {barca:7, real:1};
+(function(){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const elB = document.getElementById("sbBarca"), elR = document.getElementById("sbReal");
+  if(reduce) return;
+  elB.textContent = "0"; elR.textContent = "0";
+  const start = performance.now()+2800;                 // after the intro
+  const step = now=>{
+    const k = Math.max(0, (now-start)/1800);
+    elB.textContent = String(Math.min(RESULT.barca, Math.floor(Math.min(1,k)*RESULT.barca)));
+    elR.textContent = String(Math.min(RESULT.real, Math.floor(Math.min(1,k*3.5)*RESULT.real)));
+    if(k<1) requestAnimationFrame(step); else confetti();
+  };
+  requestAnimationFrame(step);
+  function confetti(){
+    const cv = document.getElementById("sbConfetti"), box = cv.getBoundingClientRect();
+    cv.width = box.width*devicePixelRatio; cv.height = box.height*devicePixelRatio;
+    const c = cv.getContext("2d"); c.scale(devicePixelRatio, devicePixelRatio);
+    const cols = ["#004d98","#a50044","#edbb00","#ffffff"];
+    const ps = Array.from({length:140},()=>({x:box.width*(.2+.6*Math.random()), y:box.height*.55, vx:(Math.random()-.5)*9, vy:-6-Math.random()*9,
+      r:3+Math.random()*4, a:Math.random()*6, va:(Math.random()-.5)*.3, col:cols[Math.floor(Math.random()*cols.length)]}));
+    const t0 = performance.now();
+    const frame = now=>{
+      const age = (now-t0)/1000;
+      c.clearRect(0,0,box.width,box.height);
+      ps.forEach(p=>{ p.vy += .28; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        c.save(); c.globalAlpha = Math.max(0, 1-age/3.2); c.translate(p.x,p.y); c.rotate(p.a); c.fillStyle = p.col; c.fillRect(-p.r,-p.r/2,p.r*2,p.r); c.restore(); });
+      if(age<3.3) requestAnimationFrame(frame); else c.clearRect(0,0,box.width,box.height);
+    };
+    requestAnimationFrame(frame);
   }
-  const set=(id,v)=>{ document.getElementById(id).textContent = v; };
-  set("cdD", Math.floor(s/86400)); s%=86400;
-  set("cdH", Math.floor(s/3600)); s%=3600;
-  set("cdM", Math.floor(s/60));
-  set("cdS", s%60);
-  setTimeout(tick, 1000);
-}
-tick();
+})();
+
+/* memories: photos from the match, full screen on tap (swipe / arrows / Esc) */
+const MEMORIES = [1,2,3,4,5].map(i=>({sm:`img/clasico/photo-${i}-sm.webp`, full:`img/clasico/photo-${i}.webp`}));
+(function(){
+  const grid = document.getElementById("memGrid"), lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg");
+  grid.innerHTML = MEMORIES.map((m,i)=>`<button type="button" data-i="${i}" aria-label="Открыть фото ${i+1} из ${MEMORIES.length}"><img src="${i===0?m.full:m.sm}" alt="Барселона и Реал после матча, фото ${i+1}" loading="lazy"></button>`).join("");
+  let cur = 0, opener = null;
+  const show = i=>{
+    cur = (i+MEMORIES.length)%MEMORIES.length;
+    lbImg.src = MEMORIES[cur].full;
+    document.getElementById("lbCount").textContent = `${cur+1} / ${MEMORIES.length}`;
+    const save = document.getElementById("lbSave"); save.href = MEMORIES[cur].full; save.download = `el-clasico-${cur+1}.webp`;
+  };
+  const open = (i,btn)=>{ opener = btn; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); };
+  const close = ()=>{ lb.hidden = true; document.body.style.overflow = ""; opener?.focus(); };
+  grid.addEventListener("click", e=>{ const b = e.target.closest("[data-i]"); if(b) open(Number(b.dataset.i), b); });
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", ()=>show(cur-1));
+  document.getElementById("lbNext").addEventListener("click", ()=>show(cur+1));
+  lb.addEventListener("click", e=>{ if(e.target===lb) close(); });
+  document.addEventListener("keydown", e=>{
+    if(lb.hidden) return;
+    if(e.key==="Escape") close(); else if(e.key==="ArrowLeft") show(cur-1); else if(e.key==="ArrowRight") show(cur+1);
+  });
+  let x0 = null;
+  lbImg.addEventListener("touchstart", e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+  lbImg.addEventListener("touchend", e=>{ if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx)>50) show(cur + (dx<0?1:-1)); x0 = null; });
+})();
 
 /* ---------- database ---------- */
 const sbHeaders = {apikey:SUPABASE_ANON_KEY, Authorization:`Bearer ${SUPABASE_ANON_KEY}`};
