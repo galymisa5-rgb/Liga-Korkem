@@ -216,6 +216,32 @@ body.is-admin .player:focus-visible{outline:2px solid var(--turf);outline-offset
 .sb-score i{font-style:normal;font-size:clamp(60px,16vw,120px);color:rgba(255,255,255,.55);}
 .sb-winner{margin-top:10px;font-weight:800;font-size:clamp(14px,3.8vw,18px);letter-spacing:.12em;text-transform:uppercase;color:var(--barca-gold);}
 .sb-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.match-video{margin-top:40px;text-align:center;}
+.match-video h2{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:clamp(30px,7vw,46px);letter-spacing:.03em;margin:6px 0 16px;}
+.yt{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 70px -30px #000;}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.yt-cover{position:absolute;inset:0;padding:0;border:0;cursor:pointer;background:#000;}
+.yt-cover img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .25s,transform .4s;}
+.yt-cover:hover img{opacity:1;transform:scale(1.02);}
+.yt-play{position:absolute;left:50%;top:50%;width:clamp(68px,16vw,96px);transform:translate(-50%,-50%);filter:drop-shadow(0 8px 20px rgba(0,0,0,.6));transition:transform .2s;}
+.yt-cover:hover .yt-play{transform:translate(-50%,-50%) scale(1.08);}
+.yt-label{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-weight:800;font-size:15px;color:#fff;background:rgba(6,11,29,.75);border-radius:999px;padding:8px 16px;white-space:nowrap;}
+.yt-cover:focus-visible{outline:3px solid var(--turf);outline-offset:-3px;}
+.yt-link{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink-dim);}
+.goals{margin:26px auto 0;max-width:640px;text-align:left;}
+.goals h3{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:26px;letter-spacing:.04em;text-align:center;margin-bottom:10px;}
+.goal-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.goal-list button{width:100%;display:flex;align-items:center;gap:12px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 14px;}
+.goal-list button:hover{background:rgba(255,255,255,.08);}
+.goal-list button:disabled{cursor:default;}
+.goal-list .g-team{height:30px;width:auto;flex:none;}
+.goal-list .g-score{font-family:'Bebas Neue','Oswald',sans-serif;font-size:24px;flex:none;min-width:48px;color:var(--turf);}
+.goal-list .g-who{font-weight:700;flex:1;min-width:0;}
+.goal-list .g-who small{display:block;font-weight:500;font-size:12px;color:var(--ink-dim);}
+.goal-list .g-time{flex:none;font-family:'JetBrains Mono',monospace;font-size:13px;color:#fff;background:rgba(229,57,53,.85);border-radius:999px;padding:5px 10px;}
+.goals-empty{text-align:center;font-size:14px;color:var(--ink-dim);}
+.goals-empty[hidden]{display:none;}
 .memories{margin-top:48px;text-align:center;}
 .memories h2{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:clamp(30px,7vw,46px);letter-spacing:.03em;margin:6px 0 4px;}
 .mem-sub{font-size:14px;color:var(--ink-dim);margin-bottom:16px;}
@@ -301,6 +327,25 @@ body.is-admin .player:focus-visible{outline:2px solid var(--turf);outline-offset
       <span class="venue-go" aria-hidden="true">→</span>
     </a>
   </header>
+
+  <section class="match-video" aria-labelledby="mvTitle">
+    <div class="eyebrow">Полная запись</div>
+    <h2 id="mvTitle">Видео матча</h2>
+    <div class="yt" id="ytPlayer" data-id="20oZixfIUig">
+      <button type="button" class="yt-cover" aria-label="Смотреть видео матча">
+        <img src="https://i.ytimg.com/vi/20oZixfIUig/hqdefault.jpg" alt="" loading="lazy">
+        <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.6a8.6 8.6 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.6 8.6 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.6a8.6 8.6 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#e53935"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span>
+        <span class="yt-label">▶ Смотреть матч</span>
+      </button>
+    </div>
+    <a class="yt-link" href="https://www.youtube.com/watch?v=20oZixfIUig" target="_blank" rel="noopener">Открыть на YouTube</a>
+
+    <div class="goals" id="goalsBox">
+      <h3>Голы</h3>
+      <ol class="goal-list" id="goalList"></ol>
+      <p class="goals-empty" id="goalsEmpty">Время голов и авторы появятся совсем скоро.</p>
+    </div>
+  </section>
 
   <div class="admin-bar" id="adminBar" hidden>
     <div><b>Режим админа</b><small>Нажмите на игрока, чтобы изменить, затем «Сохранить».</small></div>
@@ -491,6 +536,42 @@ const RESULT = {barca:7, real:1};
     };
     requestAnimationFrame(frame);
   }
+})();
+
+/* match video: the YouTube player loads only when someone presses play */
+const YT_ID = "20oZixfIUig";
+function playVideo(startSec=0){
+  const box = document.getElementById("ytPlayer");
+  const src = `https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1${startSec?`&start=${Math.floor(startSec)}`:""}`;
+  box.innerHTML = `<iframe src="${src}" title="Видео матча El Clásico" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+document.querySelector("#ytPlayer .yt-cover").addEventListener("click", ()=>playVideo(0));
+
+/* goals: time in the video ("мм:сс" or "ч:мм:сс"), team and scorer; a row jumps the player to that moment.
+   Fill in as the team sends them; the score after each goal is counted automatically. */
+const GOALS = [
+  // {time:"05:12", team:"barca", scorer:"Ерден"},
+];
+(function(){
+  const list = document.getElementById("goalList");
+  document.getElementById("goalsEmpty").hidden = GOALS.length>0;
+  const secs = s=>String(s||"").split(":").reduce((a,v)=>a*60+Number(v),0);
+  let b=0, r=0;
+  list.innerHTML = GOALS.map(g=>{
+    if(g.team==="barca") b++; else r++;
+    const barca = g.team==="barca";
+    return `<li><button type="button" data-t="${secs(g.time)}" style="--c:${barca?"#a50044":"#f2c14e"}" ${g.time?"":"disabled"}>
+      <img class="g-team" src="img/${barca?"fc-barcelona":"real-madrid"}.svg" alt="${barca?"Барселона":"Реал"}">
+      <span class="g-score">${b}:${r}</span>
+      <span class="g-who">${esc(g.scorer||"автор уточняется")}<small>${barca?"Барселона":"Реал"}</small></span>
+      ${g.time?`<span class="g-time">▶ ${esc(g.time)}</span>`:""}
+    </button></li>`;
+  }).join("");
+  list.addEventListener("click", e=>{
+    const btn = e.target.closest("[data-t]"); if(!btn || btn.disabled) return;
+    playVideo(Number(btn.dataset.t));
+    document.getElementById("ytPlayer").scrollIntoView({behavior:"smooth", block:"center"});
+  });
 })();
 
 /* memories: photos from the match, full screen on tap (swipe / arrows / Esc) */

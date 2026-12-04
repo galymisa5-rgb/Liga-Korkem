@@ -374,6 +374,18 @@ input:focus,select:focus{outline:2px solid var(--turf);outline-offset:1px;}
 @media (max-width:520px){ .cb-side{padding:12px 8px;} .cb-side span{display:none;} .cb-side img{height:46px;} .cb-mid{padding:12px 8px;} }
 @media (prefers-reduced-motion:reduce){ .clasico-banner,.clasico-banner::after,.cb-title{animation:none;} }
 
+/* ===== HOME: match video ===== */
+.home-video{margin:-10px 0 26px;}
+.hv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--ink-dim);}
+.hv-head a{color:var(--turf-bright);text-decoration:none;white-space:nowrap;}
+.hv-player{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);}
+.hv-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.hv-cover{position:absolute;inset:0;padding:0;border:0;cursor:pointer;background:#000;}
+.hv-cover img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .25s;}
+.hv-cover:hover img{opacity:1;}
+.hv-play{position:absolute;left:50%;top:50%;width:clamp(64px,12vw,88px);transform:translate(-50%,-50%);filter:drop-shadow(0 8px 20px rgba(0,0,0,.6));}
+.hv-cover:focus-visible{outline:3px solid var(--turf);outline-offset:-3px;}
+
 /* ===== MATCH TAB ===== */
 .teams-paste-block{
   background:rgba(255,255,255,.03);border:1px dashed var(--line);border-radius:14px;
@@ -692,6 +704,16 @@ footer.appfoot{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-to
     </span>
     <span class="cb-side cb-real"><img src="img/real-madrid.svg" alt=""><span>РЕАЛ</span></span>
   </a>
+
+  <section class="home-video" aria-label="Видео матча El Clásico">
+    <div class="hv-head"><span>🎬 Видео матча · El Clásico</span><a href="el-clasico.html">Голы и фото →</a></div>
+    <div class="hv-player" id="homeVideo">
+      <button type="button" class="hv-cover" aria-label="Смотреть видео матча">
+        <img src="https://i.ytimg.com/vi/20oZixfIUig/hqdefault.jpg" alt="" loading="lazy">
+        <span class="hv-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.6a8.6 8.6 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.6 8.6 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.6a8.6 8.6 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#e53935"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg></span>
+      </button>
+    </div>
+  </section>
 
   <div class="league-brand">
     <div class="league-line"></div>
@@ -1807,6 +1829,12 @@ async function deletePlayerCard(p){
   allPlayers = visiblePlayers();
   renderCards(); renderPayments(); renderFinance(); renderMatch();
 }
+
+/* ============ HOME: El Clásico match video (YouTube loads only on tap) ============ */
+document.querySelector("#homeVideo .hv-cover")?.addEventListener("click", ()=>{
+  document.getElementById("homeVideo").innerHTML =
+    '<iframe src="https://www.youtube-nocookie.com/embed/20oZixfIUig?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Видео матча El Clásico" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+});
 
 /* ============ MATCH TAB (referee live control) ============ */
 const JERSEY_COLORS = ["#ec407a","#e53935","#1565c0","#43a047","#ff7a1a","#ffd400","#8e24aa","#00acc1","#6d4c41","#212121","#f5f5f5"];
