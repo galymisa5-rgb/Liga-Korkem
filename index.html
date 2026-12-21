@@ -374,6 +374,26 @@ input:focus,select:focus{outline:2px solid var(--turf);outline-offset:1px;}
 @media (max-width:520px){ .cb-side{padding:12px 8px;} .cb-side span{display:none;} .cb-side img{height:46px;} .cb-mid{padding:12px 8px;} }
 @media (prefers-reduced-motion:reduce){ .clasico-banner,.clasico-banner::after,.cb-title{animation:none;} }
 
+/* ===== AWARDS 2026 BANNER ===== */
+.awards-banner{display:flex;align-items:center;gap:clamp(12px,3vw,22px);margin:0 0 26px;padding:16px clamp(14px,3vw,26px);border-radius:18px;text-decoration:none;color:#3b2a06;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#fff4c4,#e9c25b 45%,#b8862a);border:1px solid #f8e39a;box-shadow:0 18px 50px -22px rgba(242,193,78,.85);transition:transform .25s,box-shadow .25s;}
+.awards-banner:hover{transform:translateY(-3px);box-shadow:0 26px 60px -20px rgba(242,193,78,1);}
+.awards-banner::before{content:"";position:absolute;right:-60px;top:50%;width:260px;aspect-ratio:1;translate:0 -50%;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,.35) 0 7deg,transparent 7deg 20deg);animation:abSpin 18s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%);pointer-events:none;}
+.awards-banner::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:cbGlint 3.4s ease-in-out infinite;pointer-events:none;}
+.ab-five{flex:none;width:clamp(58px,12vw,78px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+  background:radial-gradient(circle at 35% 30%,#16295a,#060f24);color:#f2c14e;font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(30px,6vw,42px);line-height:1;
+  box-shadow:0 0 0 3px #f8e39a,0 8px 22px -6px rgba(0,0,0,.5);animation:abPulse 2.2s ease-in-out infinite;}
+.ab-five small{position:absolute;bottom:13%;font-size:9px;letter-spacing:.14em;font-family:Inter,sans-serif;font-weight:800;}
+.ab-txt{display:flex;flex-direction:column;gap:2px;position:relative;z-index:1;min-width:0;}
+.ab-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.8;}
+.ab-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(22px,5vw,34px);line-height:1.05;letter-spacing:.02em;}
+.ab-cta{font-size:12.5px;font-weight:800;}
+@keyframes abSpin{to{rotate:360deg}}
+@keyframes abPulse{0%,100%{box-shadow:0 0 0 3px #f8e39a,0 8px 22px -6px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(248,227,154,.6),0 8px 30px -4px rgba(242,193,78,.9)}}
+@media (prefers-reduced-motion:reduce){ .awards-banner::before,.awards-banner::after,.ab-five{animation:none;} }
+
 /* ===== HOME: match video ===== */
 .home-video{margin:-10px 0 26px;}
 .hv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--ink-dim);}
@@ -674,7 +694,7 @@ footer.appfoot{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-to
         <div class="ticket-sub" id="t_sub">Еженедельная игра нашей команды. Отмечай, кто играет в следующую среду, смотри карточки игроков и проводи жеребьёвку прямо здесь.</div>
         <div class="reminder" id="reminderBanner">
           <span class="dot"></span>
-          <div id="t_reminder">Следующий сбор денег — <b>22 июля 2026</b>. Ближайшая игра в эту же дату.</div>
+          <div id="t_reminder">Следующий сбор денег — <b>последняя среда месяца</b>.</div>
         </div>
         <div class="conn-warning" id="connWarning" style="display:none;">
           <span class="dot" style="background:var(--danger);box-shadow:0 0 0 5px rgba(224,101,79,.2);"></span>
@@ -694,6 +714,15 @@ footer.appfoot{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-to
       </div>
     </div>
   </div>
+
+  <a class="awards-banner" href="awards.html" aria-label="Марапаттар 2026 — номинациялар мен жеңімпаздар">
+    <span class="ab-five">5<small>ЖЫЛ</small></span>
+    <span class="ab-txt">
+      <span class="ab-eyebrow">Бізге 5 жыл! · 2021–2026</span>
+      <span class="ab-title">МАРАПАТТАР 2026 🏆</span>
+      <span class="ab-cta">Номинациялар мен жеңімпаздар →</span>
+    </span>
+  </a>
 
   <a class="clasico-banner" href="el-clasico.html" aria-label="Эль Класико, итог: Барселона 7, Реал 1 — фото матча">
     <span class="cb-side cb-barca"><img src="img/fc-barcelona.svg" alt=""><span>БАРСА</span></span>
@@ -873,17 +902,17 @@ footer.appfoot{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-to
     <div class="pay-summary">
       <div class="pay-stat"><div class="n" id="payPaidCount">0</div><div class="l" id="t_paidLabel">оплатили</div></div>
       <div class="pay-stat owe"><div class="n" id="payOweCount">0</div><div class="l" id="t_oweLabel">должны</div></div>
-      <div class="pay-stat"><div class="n" id="dueShortEl">22.07</div><div class="l" id="t_dueLabel">срок оплаты</div></div>
+      <div class="pay-stat"><div class="n" id="dueShortEl">—</div><div class="l" id="t_dueLabel">срок оплаты</div></div>
     </div>
     <div class="due-date-editor admin-only" id="dueDateEditor">
-      <span class="eyebrow" id="t_dueDateEditLabel">Дата следующего сбора (не каждую среду, а раз в месяц)</span>
+      <span class="eyebrow" id="t_dueDateEditLabel">Сбор — последняя среда месяца (ставится сам). Здесь можно назначить другую дату</span>
       <input type="date" id="dueDateInput">
       <button class="btn small" id="saveDueDateBtn">Сохранить</button>
     </div>
-    <h3 style="font-size:18px;margin-bottom:6px;" id="t_payHistoryHead">Оплатившие за июль (история)</h3>
-    <div class="history-note" id="t_payHistoryNote">Список тех, кто уже закрыл июль. Ниже — трекер на новый сбор к 22.07.2026, отмечай по факту оплаты.</div>
+    <h3 style="font-size:18px;margin-bottom:6px;" id="t_payHistoryHead">Оплата за месяц</h3>
+    <div class="history-note" id="t_payHistoryNote">Сбор раз в месяц — в последнюю среду.</div>
     <table class="pay-table">
-      <thead><tr><th id="t_thPlayer">Игрок</th><th id="t_thAge">Возраст</th><th id="t_thCollect">Сбор к 22.07.2026</th></tr></thead>
+      <thead><tr><th id="t_thPlayer">Игрок</th><th id="t_thAge">Возраст</th><th id="t_thCollect">Сбор</th></tr></thead>
       <tbody id="payTableBody"></tbody>
     </table>
   </div>
@@ -982,8 +1011,8 @@ const TR = {
   title:{ru:"СРЕДА<br><em>21:30 — 23:30</em>",kk:"СӘРСЕНБІ<br><em>21:30 — 23:30</em>"},
   sub:{ru:"Еженедельная игра нашей команды. Смотри карточки игроков, веди матч в реальном времени и следи за оплатой прямо здесь.",
        kk:"Біздің команданың апта сайынғы ойыны. Ойыншылар карточкаларын қара, матчты нақты уақытта жүргіз, төлемді осы жерде қадағала."},
-  reminder:{ru:(d)=>`Следующий сбор денег — <b>${d}</b>. Ближайшая игра в эту же дату.`,
-            kk:(d)=>`Келесі ақша жинау — <b>${d}</b>. Жақын ойын да сол күні.`},
+  reminder:{ru:(d)=>`Следующий сбор денег — <b>${d}</b> (последняя среда месяца).`,
+            kk:(d)=>`Келесі ақша жинау — <b>${d}</b> (айдың соңғы сәрсенбісі).`},
   untilGame:{ru:"До игры осталось",kk:"Ойынға дейін қалды"},
   days:{ru:"дней",kk:"күн"},
   hours:{ru:"часов",kk:"сағат"},
@@ -1081,11 +1110,11 @@ const TR = {
   paidLabel:{ru:"оплатили",kk:"төледі"},
   oweLabel:{ru:"должны",kk:"борышты"},
   dueLabel:{ru:"срок оплаты",kk:"төлем мерзімі"},
-  dueDateEditLabel:{ru:"Дата следующего сбора (не каждую среду, а раз в месяц)",kk:"Келесі жинау күні (сәрсенбі сайын емес, айына бір рет)"},
+  dueDateEditLabel:{ru:"Сбор — последняя среда месяца (ставится сам). Здесь можно назначить другую дату",kk:"Жинау — айдың соңғы сәрсенбісі (өзі қойылады). Мұнда басқа күн белгілеуге болады"},
   dueDateSave:{ru:"Сохранить",kk:"Сақтау"},
-  payHistoryHead:{ru:"Оплатившие за июль (история)",kk:"Шілдені төлегендер (тарих)"},
-  payHistoryNote:{ru:(d)=>`Список тех, кто уже закрыл июль. Ниже — трекер на новый сбор к ${d}, отмечай по факту оплаты.`,
-                  kk:(d)=>`Шілдені жапқандар тізімі. Төменде — ${d} жаңа жинауға арналған трекер, төлеген сайын белгіле.`},
+  payHistoryHead:{ru:"Оплата за месяц",kk:"Айлық төлем"},
+  payHistoryNote:{ru:(d)=>`Сбор раз в месяц — в последнюю среду. Ниже — трекер на сбор к ${d}, отмечай по факту оплаты.`,
+                  kk:(d)=>`Жинау айына бір рет — соңғы сәрсенбіде. Төменде — ${d} жинауға арналған трекер, төлеген сайын белгіле.`},
   thPlayer:{ru:"Игрок",kk:"Ойыншы"},
   thAge:{ru:"Возраст",kk:"Жасы"},
   thCollect:{ru:(d)=>`Сбор к ${d}`, kk:(d)=>`${d} жинауы`},
@@ -1398,7 +1427,21 @@ function longDate(lang, date){
 // Включить раздел обратно: поставь true (данные не удаляются, только скрыты)
 const FEATURES = { awards:false, finance:false };
 const REFEREE_PIN = "1111"; // отдельный, более простой код для судьи — тоже можно поменять
-const DEFAULT_PAYMENT_DUE = "2026-08-12"; // сбор не каждую среду, а раз в месяц — эту дату меняет админ
+// Сбор денег — последняя среда каждого месяца (считается автоматически).
+// Когда эта среда прошла (после 23:30), показывается последняя среда следующего месяца.
+function lastWednesdayOf(year, month){
+  const d = new Date(year, month+1, 0); // last day of month
+  d.setDate(d.getDate() - ((d.getDay() - 3 + 7) % 7));
+  return d;
+}
+function nextPaymentDueISO(){
+  const now = new Date();
+  let d = lastWednesdayOf(now.getFullYear(), now.getMonth());
+  const end = new Date(d); end.setHours(23,30,0,0);
+  if(now > end) d = lastWednesdayOf(now.getFullYear(), now.getMonth()+1);
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+const DEFAULT_PAYMENT_DUE = nextPaymentDueISO();
 
 let customPlayers = [];
 let hiddenPlayers = [];    // ids of deleted cards: built-in players are hidden, and no id is ever reused
@@ -1422,6 +1465,7 @@ let matchHistory = [];     // finished matches log
 let finance = {balance:0, transactions:[]};
 let paymentDueDate = DEFAULT_PAYMENT_DUE; // ISO yyyy-mm-dd, independent of the weekly game date
 
+function todayISO(){ const n=new Date(); return `${n.getFullYear()}-${pad2(n.getMonth()+1)}-${pad2(n.getDate())}`; }
 function paymentDueObj(){ return new Date(paymentDueDate+"T00:00:00"); }
 function paymentDueStr(){
   const d = paymentDueObj();
@@ -1510,7 +1554,8 @@ async function safeGet(key, shared){
 async function loadState(){
   setLoadingProgress(8);
   const dueDateVal = await safeGet("payment-due-date", true);
-  if(dueDateVal) paymentDueDate = dueDateVal;
+  // admin's manual date is used only while it is still ahead; otherwise the automatic last Wednesday wins
+  if(dueDateVal && /^\d{4}-\d{2}-\d{2}$/.test(dueDateVal) && dueDateVal >= todayISO()) paymentDueDate = dueDateVal;
   setLoadingProgress(15);
   let baseLoaded = 0;
 
