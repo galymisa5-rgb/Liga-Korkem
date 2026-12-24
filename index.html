@@ -374,6 +374,185 @@ input:focus,select:focus{outline:2px solid var(--turf);outline-offset:1px;}
 @media (max-width:520px){ .cb-side{padding:12px 8px;} .cb-side span{display:none;} .cb-side img{height:46px;} .cb-mid{padding:12px 8px;} }
 @media (prefers-reduced-motion:reduce){ .clasico-banner,.clasico-banner::after,.cb-title{animation:none;} }
 
+/* ===== MATCH TAB — light "report" design (same look as the PDF report) ===== */
+#matchContent.mx{--mx-navy:#0b1b38;--mx-bg:#f4f6fb;--mx-card:#fff;--mx-line:#e3e8f2;--mx-ink:#13213f;--mx-mut:#5b6b88;--mx-lime:#cef35c;
+  background:var(--mx-bg);color:var(--mx-ink);border-radius:20px;padding:16px;font-family:Inter,system-ui,sans-serif;}
+.mx-h{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:20px;color:var(--mx-navy);margin:4px 0 10px;display:flex;align-items:center;gap:9px;letter-spacing:.01em;}
+.mx-h::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(#cef35c,#7fb800);flex:none;}
+.mx-h .mx-step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mx-navy);color:var(--mx-lime);font-size:13px;font-family:Inter,sans-serif;font-weight:800;}
+.mx-h:has(.mx-step)::before{display:none;}
+.mx-card,.mx-teams,.mx-setup{background:var(--mx-card);border:1px solid var(--mx-line);border-radius:16px;padding:14px;margin-top:14px;}
+.mx-setup{margin-top:0;}
+.mx-teams{background:transparent;border:0;padding:0;}
+.mx-hint{font-size:12.5px;color:var(--mx-mut);margin-top:8px;}
+.mx-idle{text-align:center;padding:18px 10px;color:var(--mx-mut);font-weight:600;}
+body.admin-mode .mx-idle,body.referee-mode .mx-idle{display:none;}
+.mx-btn{font:700 14px Inter,sans-serif;border-radius:12px;padding:11px 16px;border:1px solid var(--mx-line);background:#fff;color:var(--mx-ink);cursor:pointer;min-height:44px;}
+.mx-btn:disabled{opacity:.45;cursor:not-allowed;}
+.mx-btn.go{background:linear-gradient(180deg,#d8f77a,#a8d93a);border-color:#9ccc2e;color:#122000;}
+.mx-btn.danger{color:#c62828;border-color:#f3c0c0;}
+.mx-link{background:none;border:0;color:#a8bbd5;font:600 12.5px Inter,sans-serif;cursor:pointer;padding:6px 8px;}
+.mx-paste summary{cursor:pointer;font-weight:700;font-size:14px;padding:10px 12px;border:1px dashed #b9c4d8;border-radius:12px;color:var(--mx-navy);list-style:none;}
+.mx-paste summary::-webkit-details-marker{display:none;}
+.mx-paste[open] summary{margin-bottom:10px;}
+.mx-paste textarea{width:100%;background:#f7f9fd;color:var(--mx-ink);border:1px solid var(--mx-line);border-radius:12px;padding:10px;font-size:14px;margin-bottom:8px;}
+#matchContent .tp-team-block{background:#f7f9fd;border:1px solid var(--mx-line);}
+#matchContent .tp-team-head{font-family:'Oswald',sans-serif;font-weight:700;color:var(--mx-navy);}
+#matchContent .tp-player-row .raw{color:var(--mx-mut);}
+#matchContent select,#matchContent input[type=number],#matchContent input[type=search]{background:#fff;color:var(--mx-ink);border:1px solid var(--mx-line);border-radius:10px;min-height:40px;padding:6px 10px;}
+.tp-tag.new{color:#2e7d32;border:1px solid #81c784;}
+
+/* first-match picker */
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.fp-team{--team:#9db3a9;position:relative;display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:14px;border:2px solid var(--mx-line);background:#fff;cursor:pointer;font:800 15px Inter,sans-serif;color:var(--mx-ink);text-align:left;}
+.fp-team .mx-dot{width:18px;height:18px;}
+.fp-team.sel{border-color:var(--team);background:color-mix(in srgb,var(--team) 14%,#fff);box-shadow:0 0 0 1px var(--team-ring,transparent);}
+.fp-team .fp-badge{position:absolute;top:-9px;right:-6px;background:var(--mx-navy);color:var(--mx-lime);font:800 11px Inter,sans-serif;border-radius:999px;padding:3px 8px;}
+.fp-vs{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 6px;font:800 17px Inter,sans-serif;flex-wrap:wrap;text-align:center;}
+.fp-vs b{font-family:'Oswald',sans-serif;color:var(--mx-mut);font-size:15px;}
+.fp-queue{font-size:13px;color:var(--mx-mut);text-align:center;margin-bottom:12px;}
+.fp-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.fp-row label{font-size:13px;color:var(--mx-mut);display:flex;align-items:center;gap:6px;}
+.fp-row input{width:70px;}
+
+/* scoreboard */
+.mx-hero{background:radial-gradient(ellipse at 85% 0,rgba(206,243,92,.22),transparent 55%),linear-gradient(135deg,#0b1b38,#060f24);color:#fff;border-radius:20px;padding:16px 14px 12px;text-align:center;}
+.mx-hero-top{display:flex;justify-content:center;gap:12px;align-items:center;}
+.mx-k{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mx-lime);}
+.mx-paused{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;color:#f2c14e;}
+.mx-board{max-width:760px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:12px;}
+.mx-team{--team:#9db3a9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 8px;border-radius:16px;border:2px solid var(--team);
+  background:color-mix(in srgb,var(--team) 22%,transparent);color:#fff;cursor:pointer;min-width:0;box-shadow:0 0 0 1px var(--team-ring,transparent);font-family:Inter,sans-serif;}
+.mx-team:disabled{cursor:default;}
+.mx-team:not(:disabled):active{transform:scale(.97);}
+.mx-dot{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--team,#9db3a9);box-shadow:0 0 0 2px rgba(255,255,255,.35);flex:none;}
+.mx-tname{font-weight:800;font-size:clamp(14px,3.8vw,18px);overflow-wrap:anywhere;line-height:1.15;}
+.mx-tap{font-size:12px;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;}
+.mx-team:disabled .mx-tap{opacity:.35;}
+.mx-mid{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:96px;}
+.mx-score{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:clamp(44px,12vw,64px);line-height:1;letter-spacing:.02em;}
+.mx-timer{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(20px,5.5vw,28px);color:var(--mx-lime);margin-top:6px;}
+.mx-timer.time-up{color:#ff6b6b;}
+.mx-timer.paused{animation:pausedBlink 1.2s ease-in-out infinite;}
+.mx-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.mx-actions.small{margin-top:4px;}
+.mx-hero .mx-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;}
+.mx-hero .mx-btn.go{background:linear-gradient(180deg,#d8f77a,#a8d93a);color:#122000;font-size:16px;padding:12px 26px;}
+.mx-hero .mx-btn.danger{color:#ffb4b4;border-color:rgba(255,120,120,.45);}
+.mx-queue{margin-top:12px;font-size:13px;color:#c9d6ec;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;}
+.mx-queue .q-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px 10px;font-weight:600;}
+.mx-queue .q-chip i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+#matchContent .tournament-fix{background:#fff;color:var(--mx-ink);border:1px solid var(--mx-line);margin-top:12px;}
+#matchContent .tournament-fix label > span:first-child{color:var(--mx-mut);}
+#matchContent .tournament-fix .eyebrow{color:var(--mx-navy);}
+#matchContent .tournament-fix .paste-hint{color:var(--mx-mut);}
+
+/* goals rows (live + history) */
+.mx-goal{--team:#9db3a9;display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid #eef1f7;font-size:14px;}
+.mx-goal:first-child{border-top:0;}
+.mx-goal .mn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mx-mut);min-width:40px;}
+.mx-goal b{font-weight:700;}
+.mx-goal .ctl{margin-left:auto;display:flex;gap:4px;}
+.mx-goal .goal-ctl{cursor:pointer;border:1px solid var(--mx-line);border-radius:8px;padding:4px 9px;font-size:13px;color:var(--mx-mut);background:#fff;}
+.mx-empty{color:#9aa6bd;font-size:13px;padding:6px 0;}
+#matchContent .pl-ava{box-shadow:0 0 0 1px var(--team-ring,transparent);}
+
+/* rosters */
+#matchContent .match-rosters{margin-top:14px;}
+#matchContent .match-roster{background:#fff;border:1px solid var(--mx-line);border-top:4px solid var(--team);}
+#matchContent .match-roster-head{color:var(--mx-navy);}
+#matchContent .match-roster-item{color:var(--mx-mut);}
+#matchContent .match-roster-item.scored{color:var(--mx-ink);}
+
+/* team cards */
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+.tm-card{--team:#9db3a9;background:#fff;border:1px solid var(--mx-line);border-top:5px solid var(--team);border-radius:14px;padding:12px;}
+.tm-head{display:flex;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-weight:700;font-size:17px;color:var(--mx-navy);}
+.tm-head .mx-dot{width:16px;height:16px;}
+.tm-head .tm-n{margin-left:auto;font:700 11px 'JetBrains Mono',monospace;color:var(--mx-mut);}
+.tm-roster{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:13px;color:var(--mx-ink);}
+.tm-roster .tl-pl{display:inline-flex;align-items:center;gap:5px;}
+.tm-roster .tl-pl.new{color:#2e7d32;font-weight:700;}
+.tm-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;}
+.tm-tools .sw{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #c9d2e3;padding:0;}
+.tm-tools .sw.sel{box-shadow:0 0 0 2px var(--mx-navy);transform:scale(1.1);}
+.tm-add{font:700 12.5px Inter,sans-serif;color:#2e7d32;background:#f1fbd9;border:1px solid #cfe9a0;border-radius:999px;padding:5px 11px;cursor:pointer;}
+.tm-del{font:600 12px Inter,sans-serif;color:#c62828;background:none;border:0;cursor:pointer;margin-left:auto;}
+
+/* day report */
+.mx-day{margin-top:18px;}
+.mx-dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 8px;}
+.mx-dayhead b{font-family:'Oswald',sans-serif;font-size:19px;color:var(--mx-navy);}
+.mx-dayhead span{font-size:12.5px;color:var(--mx-mut);}
+.mx-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.mx-kpi{background:#fff;border:1px solid var(--mx-line);border-radius:12px;padding:10px 12px;}
+.mx-kpi b{display:block;font-family:'Oswald',sans-serif;font-size:26px;line-height:1;color:var(--mx-navy);}
+.mx-kpi span{font-size:12px;color:var(--mx-mut);}
+.mx-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--mx-line);background:#fff;margin-bottom:12px;}
+.mx-tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.mx-tbl th{background:var(--mx-navy);color:#cfe0ff;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;text-align:left;padding:9px 10px;white-space:nowrap;}
+.mx-tbl td{padding:9px 10px;border-top:1px solid #eef1f7;vertical-align:middle;}
+.mx-tbl tr:first-child td{border-top:0;}
+.mx-tbl .pos{color:#7a88a3;font-weight:700;width:26px;}
+.mx-tbl .num{font-family:'Oswald',sans-serif;font-size:17px;text-align:right;color:var(--mx-navy);}
+.mx-tbl .sc{font-family:'Oswald',sans-serif;font-size:17px;text-align:center;white-space:nowrap;}
+.mx-tbl .tmc{white-space:nowrap;font-weight:600;}
+.mx-tbl .tmc i,.mx-tbl .g i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+.mx-tbl .g{display:inline-block;margin:1px 10px 1px 0;white-space:nowrap;}
+.mx-tbl .g small{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a88a3;margin-left:3px;}
+.mx-tbl .tm{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#7a88a3;white-space:nowrap;}
+.mx-tbl tr.lead td{background:#f1fbd9;}
+.mx-tbl .bar{width:30%;}.mx-tbl .bar span{display:block;height:8px;border-radius:5px;background:linear-gradient(90deg,#cef35c,#43a047);}
+.mx-tbl .ed{text-align:right;white-space:nowrap;}
+.mx-tbl .ed .mh-btn{cursor:pointer;border:1px solid var(--mx-line);border-radius:8px;padding:4px 9px;font-size:12px;color:var(--mx-mut);background:#fff;}
+.mx-tbl tr.edit td{background:#f7f9fd;}
+.mx-edit .mh-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;font-size:12.5px;color:var(--mx-mut);}
+.mx-edit .mh-btn{cursor:pointer;border:1px solid var(--mx-line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;background:#fff;color:var(--mx-ink);}
+.mx-edit .mh-btn.danger{color:#c62828;border-color:#f3c0c0;}
+.mx-older{margin-top:10px;}
+.mx-older summary{cursor:pointer;font-weight:700;color:var(--mx-navy);padding:10px 12px;background:#fff;border:1px solid var(--mx-line);border-radius:12px;list-style:none;}
+.mx-older summary::-webkit-details-marker{display:none;}
+#matchContent .day-scorer{background:linear-gradient(120deg,#fff4c4,#e9c25b 55%,#b8862a);border-color:#f0d27a;color:#3a2805;box-shadow:none;}
+#matchContent .ds-eyebrow{color:#6e4f12;}
+#matchContent .ds-goals{color:#3a2805;}
+#matchContent .ds-goals small,#matchContent .ds-rest{color:#6e4f12;}
+#matchContent .pl-ava{background:#eef2f9;color:var(--mx-navy);}
+#matchContent .pl-ava span{color:var(--mx-navy);}
+#matchContent .scorer-modal-inner{background:#fff;color:var(--mx-ink);border-color:var(--mx-line);}
+#matchContent .scorer-modal-inner .eyebrow{color:var(--mx-mut);}
+#matchContent .scorer-team-head{color:var(--mx-ink);background:color-mix(in srgb,var(--team) 14%,#fff);}
+#matchContent .scorer-list .scorer-item{background:#fff;color:var(--mx-ink);border-color:var(--mx-line);border-left-color:var(--team);font-weight:600;}
+#matchContent .scorer-list .scorer-item:hover{background:#f4f7fc;}
+#matchContent .scorer-list .scorer-sub,#matchContent .scorer-list .paste-hint{color:var(--mx-mut);}
+#matchContent .scorer-foot .btn{color:var(--mx-mut);border-color:var(--mx-line);}
+#matchContent .tp-tag.cap{color:#8a6a00;border-color:#d9b04a;}
+.ds-who .ds-p{display:inline-flex;align-items:center;gap:8px;margin-right:6px;}
+.scorer-foot{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;}
+@media (max-width:520px){
+  #matchContent.mx{padding:10px;border-radius:16px;}
+  .mx-board{gap:6px;} .mx-mid{min-width:78px;}
+  .mx-tbl{font-size:12.5px;} .mx-tbl td,.mx-tbl th{padding:7px 7px;}
+  .mx-tbl .hide-sm{display:none;}
+}
+body.referee-mode #matchContentMount .mx-score{font-size:clamp(60px,18vw,96px);}
+body.referee-mode #matchContentMount .mx-timer{font-size:clamp(28px,8vw,44px);}
+body.referee-mode #matchContentMount .mx-team{padding:22px 10px;}
+
+/* ===== DAY TOP SCORER ===== */
+.day-scorer{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px;border-radius:18px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,rgba(206,243,92,.16),rgba(11,27,56,.9) 55%);border:1px solid rgba(206,243,92,.45);box-shadow:0 16px 40px -24px rgba(206,243,92,.7);}
+.day-scorer::after{content:"";position:absolute;top:0;bottom:0;width:28%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:cbGlint 4.2s ease-in-out infinite;pointer-events:none;}
+.ds-ball{flex:none;font-size:34px;animation:dsSpin 6s linear infinite;}
+.ds-main{flex:1;min-width:0;}
+.ds-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#cef35c;}
+.ds-who{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px;font-weight:800;font-size:clamp(17px,4vw,21px);}
+.ds-who .pl-ava{width:38px;height:38px;}
+.ds-goals{flex:none;text-align:center;font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;font-size:clamp(30px,7vw,40px);line-height:.9;color:#cef35c;}
+.ds-goals small{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;color:#a8bbd5;}
+.ds-rest{margin-top:5px;font-size:12.5px;color:#a8bbd5;}
+@keyframes dsSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .day-scorer::after,.ds-ball{animation:none;} }
+
 /* ===== AWARDS 2026 BANNER ===== */
 .awards-banner{display:flex;align-items:center;gap:clamp(12px,3vw,22px);margin:0 0 26px;padding:16px clamp(14px,3vw,26px);border-radius:18px;text-decoration:none;color:#3b2a06;position:relative;overflow:hidden;
   background:linear-gradient(120deg,#fff4c4,#e9c25b 45%,#b8862a);border:1px solid #f8e39a;box-shadow:0 18px 50px -22px rgba(242,193,78,.85);transition:transform .25s,box-shadow .25s;}
@@ -715,6 +894,7 @@ footer.appfoot{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-to
     </div>
   </div>
 
+  <div id="dayScorerHome"></div>
   <a class="awards-banner" href="awards.html" aria-label="Марапаттар 2026 — номинациялар мен жеңімпаздар">
     <span class="ab-five">5<small>ЖЫЛ</small></span>
     <span class="ab-txt">
@@ -790,70 +970,68 @@ footer.appfoot{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-to
   <div class="panel" id="panel-match">
     <div class="section-head"><h2 id="t_matchHead">Матч</h2></div>
 
-    <div id="matchContent">
+    <div id="matchContent" class="mx">
 
-      <div class="teams-paste-block match-control" id="teamsPasteBox">
-        <div class="eyebrow" id="t_teamsPasteLabel">+ Вставить составы команд</div>
-        <textarea id="teamsPasteInput" rows="8" placeholder=""></textarea>
-        <button class="btn small" id="parseTeamsBtn">Разобрать</button>
-        <div id="teamsPastePreview"></div>
-      </div>
-
-      <div class="teams-list-block" id="teamsListBlock" style="display:none;">
-        <div class="eyebrow" id="t_teamsListLabel">Команды турнира</div>
-        <div id="teamsListWrap"></div>
-      </div>
-
-      <div class="match-setup match-control" id="matchSetupBox">
-        <div class="eyebrow">Номера команд — указывает судья</div>
-        <div id="tournamentOrderInputs" style="display:grid;gap:10px;width:100%;"></div>
-        <div class="paste-hint">Проведите жеребьёвку на поле и укажите её результат вручную. Команды №1 и №2 играют первыми, №3 и №4 ждут своей очереди.</div>
-        <label class="match-setup-row" style="font-size:13px;color:var(--ink-dim);">Начать с матча №
-          <input type="number" id="tournamentStartRound" min="1" max="99" value="1" style="width:80px;">
-        </label>
-        <button class="btn" id="confirmTournamentOrderBtn">✓ Сохранить порядок судьи</button>
-        <div class="eyebrow" id="t_matchSetupLabel">Новый матч</div>
-        <div class="match-setup-row">
-          <select id="teamASavedSelect" style="min-width:150px;"></select>
-          <input type="text" id="teamAName" placeholder="Команда A">
-          <div class="swatches-inline" data-team="A" id="swatchesA"></div>
+      <!-- LIVE SCOREBOARD -->
+      <section class="mx-hero" id="matchLive" style="display:none;">
+        <div class="mx-hero-top">
+          <span class="mx-k" id="mxRound">Матч</span>
+          <span class="mx-paused" id="matchPausedLabel" style="display:none;">⏸ ПАУЗА</span>
         </div>
-        <div class="match-setup-row">
-          <select id="teamBSavedSelect" style="min-width:150px;"></select>
-          <input type="text" id="teamBName" placeholder="Команда Б">
-          <div class="swatches-inline" data-team="B" id="swatchesB"></div>
+        <div class="mx-board">
+          <button class="mx-team" id="teamABtn" data-team="A" type="button">
+            <span class="mx-dot" id="dotTeamA"></span>
+            <span class="mx-tname" id="nameTeamA">A</span>
+            <span class="mx-tap match-control">+ ⚽ гол</span>
+          </button>
+          <div class="mx-mid">
+            <div class="mx-score" id="matchScore">0 : 0</div>
+            <div class="mx-timer" id="matchTimer">05:00</div>
+          </div>
+          <button class="mx-team" id="teamBBtn" data-team="B" type="button">
+            <span class="mx-dot" id="dotTeamB"></span>
+            <span class="mx-tname" id="nameTeamB">B</span>
+            <span class="mx-tap match-control">+ ⚽ гол</span>
+          </button>
         </div>
-        <div class="match-setup-row">
-          <label class="eyebrow" style="flex:none;" id="t_durationLabel">Тайм, минут</label>
-          <input type="number" id="matchDuration" min="1" max="60" value="5" style="width:80px;">
-          <button class="btn" id="startMatchBtn">▶ GO</button>
+        <div class="mx-actions match-control">
+          <button class="mx-btn go" id="startQueuedMatchBtn" type="button" style="display:none;">▶ Бастау</button>
+          <button class="mx-btn" id="pauseMatchBtn" type="button" style="display:none;">⏸ Пауза</button>
+          <button class="mx-btn danger" id="finishMatchBtn" type="button">🏁 <span id="t_finishBtn">Завершить матч</span></button>
         </div>
-      </div>
-
-      <div class="match-live" id="matchLive" style="display:none;">
-        <div id="tournamentQueue"></div>
-        <button class="btn match-control" id="startQueuedMatchBtn" style="display:none;">▶ Начать матч</button>
-        <button class="btn ghost small match-control" id="endTournamentBtn" style="display:none;">Завершить турнир</button>
-        <button class="btn ghost small match-control" id="fixTournamentBtn" style="display:none;">✎ Исправить команды</button>
+        <div class="mx-queue" id="tournamentQueue"></div>
+        <div class="mx-actions small match-control">
+          <button class="mx-link" id="fixTournamentBtn" type="button" style="display:none;">✎ Кезекті түзету</button>
+          <button class="mx-link" id="endTournamentBtn" type="button" style="display:none;">■ Турнирді аяқтау</button>
+        </div>
         <div class="tournament-fix match-control" id="tournamentFixBox" style="display:none;"></div>
-        <div class="match-paused-label" id="matchPausedLabel" style="display:none;">⏸ ПАУЗА</div>
-        <div class="match-timer" id="matchTimer">05:00</div>
-        <button class="btn ghost small match-control" id="pauseMatchBtn" style="display:none;">⏸ Пауза</button>
-        <div class="match-scoreboard">
-          <button class="match-team-btn match-control" id="teamABtn" data-team="A">
-            <span class="jersey-dot" id="dotTeamA"></span><span id="nameTeamA">Команда A</span>
-          </button>
-          <div class="match-score" id="matchScore">0 - 0</div>
-          <button class="match-team-btn match-control" id="teamBBtn" data-team="B">
-            <span class="jersey-dot" id="dotTeamB"></span><span id="nameTeamB">Команда Б</span>
-          </button>
+      </section>
+      <div class="mx-card" id="mxLiveGoalsCard" style="display:none;">
+        <h3 class="mx-h">Осы матчтың голдары</h3>
+        <div id="matchGoalsLive"></div>
+      </div>
+      <div class="match-rosters" id="matchRosters"></div>
+
+      <!-- SETUP: 1) teams  2) who plays first -->
+      <section class="mx-setup" id="matchSetupBox">
+        <div class="mx-idle" id="mxIdle">⚽ Матч әлі басталған жоқ · Матч ещё не начался</div>
+        <div class="match-control">
+          <h3 class="mx-h"><span class="mx-step">1</span> <span id="t_teamsPasteLabel">Командалар құрамы</span></h3>
+          <details class="mx-paste" id="teamsPasteBox">
+            <summary>📋 Тізімді қою (WhatsApp-тан) · Вставить составы</summary>
+            <textarea id="teamsPasteInput" rows="8" placeholder=""></textarea>
+            <button class="mx-btn go" id="parseTeamsBtn" type="button">Разобрать</button>
+            <div class="mx-hint">Жаңа ойыншылар тізімге өзі қосылады · Новые игроки добавятся в список сами</div>
+            <div id="teamsPastePreview"></div>
+          </details>
+          <h3 class="mx-h" style="margin-top:18px;"><span class="mx-step">2</span> Бірінші кім ойнайды? · Кто играет первым?</h3>
+          <div id="firstPickBox"></div>
         </div>
-        <div class="match-team-labels-readonly" id="teamLabelsReadonly" style="display:none;"></div>
-        <div class="match-goals" id="matchGoalsLive"></div>
-        <div class="match-rosters" id="matchRosters"></div>
-        <div class="match-finish-row match-control">
-          <button class="btn ghost small" id="finishMatchBtn" style="border-color:var(--danger);color:var(--danger);">🏁 <span id="t_finishBtn">Завершить матч</span></button>
-        </div>
+      </section>
+
+      <div class="mx-teams" id="teamsListBlock" style="display:none;">
+        <h3 class="mx-h" id="t_teamsListLabel">Команды турнира</h3>
+        <div id="teamsListWrap"></div>
       </div>
 
       <div class="scorer-modal" id="scorerModal" style="display:none;">
@@ -862,14 +1040,18 @@ footer.appfoot{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-to
           <div class="scorer-team-head" id="scorerTeamHead"></div>
           <input type="search" id="scorerSearch" placeholder="">
           <div id="scorerList" class="scorer-list"></div>
-          <button class="btn ghost small" id="scorerCancelBtn">✕</button>
+          <div class="scorer-foot">
+            <button class="mx-btn" id="scorerNewBtn" type="button">＋ Жаңа ойыншы · Новый игрок</button>
+            <button class="btn ghost small" id="scorerCancelBtn">✕</button>
+          </div>
         </div>
       </div>
 
-      <div class="match-history-block">
-        <div class="eyebrow" id="t_matchHistoryLabel" style="margin-top:24px;">История матчей — кто забивал</div>
+      <section class="mx-day match-history-block">
+        <h3 class="mx-h" id="t_matchHistoryLabel">История матчей — кто забивал</h3>
+        <div id="dayScorerMatch"></div>
         <div id="matchHistoryWrap"></div>
-      </div>
+      </section>
     </div>
   </div>
 
@@ -1034,10 +1216,10 @@ const TR = {
   finishConfirm:{ru:"Вы точно хотите завершить этот матч?",kk:"Бұл матчты шынымен аяқтағың келе ме?"},
   scorerPick:{ru:"Гол ⚽ — выбери автора",kk:"Гол ⚽ — авторын таңда"},
   scorerSearchPh:{ru:"Поиск игрока...",kk:"Ойыншыны іздеу..."},
-  matchHistoryLabel:{ru:"История матчей — кто забивал",kk:"Матчтар тарихы — кім соқты"},
+  matchHistoryLabel:{ru:"Итоги игрового дня",kk:"Ойын күнінің қорытындысы"},
   noMatchesYet:{ru:"Матчей ещё не было",kk:"Әлі матч болған жоқ"},
   noGoals:{ru:"Без голов",kk:"Голсыз"},
-  teamsPasteLabel:{ru:"+ Вставить составы команд",kk:"+ Командалар құрамын қою"},
+  teamsPasteLabel:{ru:"Составы команд",kk:"Командалар құрамы"},
   teamsPastePh:{ru:"Вставь сюда список: название команды, флаг, цветные кружки и нумерованные игроки",kk:"Тізімді осында қой: команда атауы, ту, түсті шеңберлер және нөмірленген ойыншылар"},
   parseTeamsBtn:{ru:"Разобрать",kk:"Талдау"},
   applyTeamsPrefix:{ru:(n)=>`Сохранить команды (${n})`,kk:(n)=>`Командаларды сақтау (${n})`},
@@ -1201,14 +1383,10 @@ function applyLanguage(){
   posSel.innerHTML = `<option value="MID">${t("posMid")}</option><option value="FWD">${t("posFwd")}</option><option value="GK">${t("posGk")}</option>`;
   document.getElementById("t_cardsHead").textContent = t("cardsHead");
   document.getElementById("t_matchHead").textContent = t("matchHead");
-  document.getElementById("t_matchSetupLabel").textContent = t("matchSetupLabel");
   document.getElementById("t_teamsPasteLabel").textContent = t("teamsPasteLabel");
   document.getElementById("teamsPasteInput").placeholder = t("teamsPastePh");
   document.getElementById("parseTeamsBtn").textContent = t("parseTeamsBtn");
   document.getElementById("t_teamsListLabel").textContent = t("teamsListLabel");
-  document.getElementById("teamAName").placeholder = t("teamAPh");
-  document.getElementById("teamBName").placeholder = t("teamBPh");
-  document.getElementById("t_durationLabel").textContent = t("durationLabel");
   document.getElementById("t_finishBtn").textContent = t("finishBtn");
   document.getElementById("t_scorerPick").textContent = t("scorerPick");
   document.getElementById("scorerSearch").placeholder = t("scorerSearchPh");
@@ -1974,6 +2152,7 @@ function renderTeamsPastePreview(teams){
       return `<div class="tp-player-row">
         <span class="raw">${it.raw}</span>
         <select data-team="${ti}" data-player="${pi}">${options}</select>
+        ${match?"":`<span class="tp-tag new">🆕 жаңа</span>`}
         ${it.isCaptain?`<span class="tp-tag cap">(к)</span>`:""}
         ${it.isReserve?`<span class="tp-tag res">резерв</span>`:""}
       </div>`;
@@ -1997,7 +2176,6 @@ document.getElementById("parseTeamsBtn").addEventListener("click", ()=>{
   renderTeamsPastePreview(parseTeamsBlock(text));
 });
 function applyParsedTeams(teams){
-  if(matchState?.tournament){ alert("Завершите турнир перед изменением составов."); return; }
   const wrap = document.getElementById("teamsPastePreview");
   let addedCustom = false;
   teams.forEach((team,ti)=>{
@@ -2020,14 +2198,21 @@ function applyParsedTeams(teams){
     const existingIdx = namedTeams.findIndex(nt=>normalizeName(nt.name)===normalizeName(team.name));
     const finalTeam = {id: existingIdx!==-1?namedTeams[existingIdx].id:team.id, name:team.name, flag:team.flag, color:team.color, players:resolvedPlayers};
     if(existingIdx!==-1) namedTeams[existingIdx] = finalTeam; else namedTeams.push(finalTeam);
+    // a team pasted while the tournament runs joins the end of the queue
+    const tour = matchState?.tournament;
+    if(tour && ![...tour.playing, ...tour.waiting].includes(finalTeam.id)){
+      tour.waiting.push(finalTeam.id);
+      if(!tour.draw.includes(finalTeam.id)) tour.draw.push(finalTeam.id);
+      saveMatchState();
+    }
   });
   saveNamedTeams();
   if(addedCustom) saveCustomPlayers();
   saveCountries();
   wrap.innerHTML = "";
   document.getElementById("teamsPasteInput").value = "";
-  renderNamedTeamsList();
-  populateSavedTeamSelects();
+  document.getElementById("teamsPasteBox").open = false;
+  renderMatch();
   renderCards(); renderFinance();
 }
 function renderNamedTeamsList(){
@@ -2035,38 +2220,68 @@ function renderNamedTeamsList(){
   const wrap = document.getElementById("teamsListWrap");
   if(!namedTeams.length){ block.style.display = "none"; return; }
   block.style.display = "block";
-  wrap.className = "teams-list-wrap-grid";
+  const canEdit = adminMode || refereeMode;
+  wrap.className = "tm-grid";
   wrap.innerHTML = namedTeams.map(team=>{
-    const drawIndex = matchState?.tournament?.draw.indexOf(team.id) ?? -1;
-    const orderBadge = drawIndex>=0 ? `<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);">№${drawIndex+1}</span> ` : "";
     const rosterHtml = team.players.map(pl=>{
       const p = allPlayers.find(x=>x.id===pl.playerId);
-      const name = p ? p.name : "?";
+      const name = escapeTeamText(p ? p.name : "?");
       return `<span class="tl-pl">${playerAvatarHtml(p,team.color,"sm")}${pl.isCaptain?"<b>"+name+" (к)</b>":name}${pl.isReserve?" · "+t("reserve"):""}</span>`;
     }).join("");
-    return `<div class="tl-card">
-      <div class="tl-head">${orderBadge}<span class="tl-color" style="background:${team.color}"></span>${team.flag} ${team.name}</div>
-      <div class="tl-roster">${rosterHtml}</div>
-      ${(adminMode||refereeMode)?`<div class="tl-colors" title="Цвет команды">${JERSEY_COLORS.map(hex=>
-        `<button type="button" class="sw ${hex.toLowerCase()===String(team.color).toLowerCase()?"sel":""}" style="background:${hex}" data-team-id="${escapeTeamText(team.id)}" data-hex="${hex}" aria-label="Цвет ${hex}"></button>`).join("")}</div>`:""}
-      ${adminMode?`<div class="tl-del" data-id="${team.id}">✕ ${t("cancelBtn")}</div>`:""}
+    return `<div class="tm-card" style="${teamVars(team.color)}">
+      <div class="tm-head"><span class="mx-dot" style="${teamVars(team.color)}"></span>${escapeTeamText(`${team.flag||""} ${team.name}`.trim())}<span class="tm-n">${team.players.length} ойыншы</span></div>
+      <div class="tm-roster">${rosterHtml}</div>
+      ${canEdit?`<div class="tm-tools">
+        <button type="button" class="tm-add" data-add-player="${escapeTeamText(team.id)}">＋ Ойыншы · Игрок</button>
+        ${JERSEY_COLORS.map(hex=>`<button type="button" class="sw ${hex.toLowerCase()===String(team.color).toLowerCase()?"sel":""}" style="background:${hex}" data-team-id="${escapeTeamText(team.id)}" data-hex="${hex}" aria-label="Цвет ${hex}"></button>`).join("")}
+        ${adminMode?`<button type="button" class="tm-del" data-del-team="${escapeTeamText(team.id)}">✕</button>`:""}
+      </div>`:""}
     </div>`;
   }).join("");
-  wrap.querySelectorAll(".tl-colors .sw").forEach(el=>{
-    el.addEventListener("click", ()=>setNamedTeamColor(el.dataset.teamId, el.dataset.hex));
-  });
-  if(adminMode){
-    wrap.querySelectorAll(".tl-del").forEach(el=>{
-      el.addEventListener("click", ()=>{
-        if(matchState?.tournament){ alert("Завершите турнир перед удалением команды."); return; }
-        namedTeams = namedTeams.filter(t2=>t2.id!==el.dataset.id);
-        saveNamedTeams();
-        renderNamedTeamsList();
-        populateSavedTeamSelects();
-      });
-    });
-  }
 }
+/* Finds a player by typed name, or creates a new one (a player who came for the first time). */
+function findOrCreatePlayer(rawName){
+  const name = String(rawName||"").replace(/\s+/g," ").trim();
+  if(!name) return null;
+  const exact = allPlayers.find(p=>normalizeName(p.name)===normalizeName(name));
+  if(exact) return exact;
+  const pid = nextPlayerId();
+  const np = {id:pid, name, pos:"MID", birth:null, paidJuly:false, reserve:true, custom:true};
+  customPlayers.push(np); allPlayers.push(np);
+  countryMap[pid] = defaultCountry(np);
+  saveCustomPlayers(); saveCountries();
+  return np;
+}
+function addPlayerToTeam(teamId, player){
+  const team = namedTeams.find(tm=>tm.id===teamId);
+  if(!team || !player) return;
+  if(!team.players.some(pl=>pl.playerId===player.id)) team.players.push({playerId:player.id,isReserve:false,isCaptain:false});
+  saveNamedTeams();
+}
+document.getElementById("teamsListWrap").addEventListener("click",(e)=>{
+  const sw = e.target.closest(".sw[data-team-id]");
+  if(sw){ setNamedTeamColor(sw.dataset.teamId, sw.dataset.hex); return; }
+  const add = e.target.closest("[data-add-player]");
+  if(add && (adminMode||refereeMode)){
+    const team = namedTeams.find(tm=>tm.id===add.dataset.addPlayer);
+    const name = prompt(`Жаңа ойыншының аты · Имя игрока (${team?.name||""}):`);
+    if(!name) return;
+    addPlayerToTeam(add.dataset.addPlayer, findOrCreatePlayer(name));
+    renderMatch(); renderCards();
+    return;
+  }
+  const del = e.target.closest("[data-del-team]");
+  if(del && adminMode){
+    const id = del.dataset.delTeam;
+    const tour = matchState?.tournament;
+    if(tour && [...tour.playing].includes(id)){ alert("Бұл команда қазір алаңда · Эта команда сейчас на поле."); return; }
+    if(!confirm("Команданы өшіру? · Удалить команду?")) return;
+    namedTeams = namedTeams.filter(t2=>t2.id!==id);
+    if(tour){ tour.waiting = tour.waiting.filter(x=>x!==id); saveMatchState(); }
+    saveNamedTeams();
+    renderMatch();
+  }
+});
 /* Recolours a team everywhere (also after the draw): saved team, the match on the pitch and its past matches. */
 function setNamedTeamColor(teamId, hex){
   if(!adminMode && !refereeMode) return;
@@ -2083,55 +2298,8 @@ function setNamedTeamColor(teamId, hex){
   if(historyChanged) saveMatchHistory();
   renderMatch();
 }
-function populateSavedTeamSelects(){
-  ["A","B"].forEach(side=>{
-    const sel = document.getElementById("team"+side+"SavedSelect");
-    const current = sel.value;
-    sel.innerHTML = `<option value="">${t("customTeamOption")}</option>` +
-      namedTeams.map(tm=>`<option value="${tm.id}">${teamColorEmoji(tm.color)} ${tm.flag} ${tm.name}</option>`).join("");
-    if(namedTeams.some(tm=>tm.id===current)) sel.value = current;
-  });
-}
-document.getElementById("teamASavedSelect").addEventListener("change",(e)=>{
-  setupTeamIdA = e.target.value || null;
-  const tm = namedTeams.find(x=>x.id===setupTeamIdA);
-  if(tm){ document.getElementById("teamAName").value = tm.name; setupColorA = tm.color; renderSwatchesInline(); }
-});
-document.getElementById("teamBSavedSelect").addEventListener("change",(e)=>{
-  setupTeamIdB = e.target.value || null;
-  const tm = namedTeams.find(x=>x.id===setupTeamIdB);
-  if(tm){ document.getElementById("teamBName").value = tm.name; setupColorB = tm.color; renderSwatchesInline(); }
-});
-
-function renderSwatchesInline(){
-  ["A","B"].forEach(team=>{
-    const wrap = document.getElementById("swatches"+team);
-    const current = team==="A" ? setupColorA : setupColorB;
-    wrap.innerHTML = JERSEY_COLORS.map(hex=>`<div class="sw ${hex===current?'sel':''}" style="background:${hex}" data-team="${team}" data-hex="${hex}"></div>`).join("");
-  });
-  document.querySelectorAll(".swatches-inline .sw").forEach(sw=>{
-    sw.addEventListener("click", ()=>{
-      const team = sw.dataset.team, hex = sw.dataset.hex;
-      if(team==="A") setupColorA = hex; else setupColorB = hex;
-      renderSwatchesInline();
-    });
-  });
-}
-function startMatch(){
-  if(matchState || (!adminMode && !refereeMode)) return;
-  const nameA = document.getElementById("teamAName").value.trim() || "A";
-  const nameB = document.getElementById("teamBName").value.trim() || "B";
-  const durMin = Math.max(1, Number(document.getElementById("matchDuration").value)||5);
-  matchState = {
-    teamAName:nameA, teamAColor:setupColorA, teamAId:setupTeamIdA,
-    teamBName:nameB, teamBColor:setupColorB, teamBId:setupTeamIdB,
-    durationSec: durMin*60, startedAt: Date.now(), scoreA:0, scoreB:0, goals:[], timeUp:false
-  };
-  saveMatchState();
-  renderMatch();
-}
-document.getElementById("startMatchBtn").addEventListener("click", startMatch);
-
+function populateSavedTeamSelects(){ /* old manual setup removed: teams are picked in the "who plays first" step */ }
+function renderSwatchesInline(){}
 /* Tournament queue is saved with the match so every device sees the same order. */
 function escapeTeamText(value){
   return String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -2189,30 +2357,7 @@ function closeExpiredTournament(){
   else { matchState=null; saveMatchState(); renderMatch(); }
   return true;
 }
-function renderTournamentOrderInputs(){
-  const wrap = document.getElementById("tournamentOrderInputs");
-  const previous = Array.from(wrap.querySelectorAll("select"), select=>select.value);
-  wrap.replaceChildren();
-  for(let i=0;i<namedTeams.length;i++){
-    const label = document.createElement("label");
-    label.textContent = `Команда №${i+1} `;
-    const select = document.createElement("select");
-    select.id = "tournamentOrder"+i;
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = "Выберите команду";
-    select.appendChild(placeholder);
-    namedTeams.forEach(team=>{
-      const option = document.createElement("option");
-      option.value = team.id;
-      option.textContent = `${teamColorEmoji(team.color)} ${team.flag || ""} ${team.name}`;
-      select.appendChild(option);
-    });
-    select.value = previous[i] || "";
-    label.appendChild(select);
-    wrap.appendChild(label);
-  }
-}
+function renderTournamentOrderInputs(){}
 function queuedMatch(tournament, durationSec){
   const [a,b] = tournament.playing.map(id=>namedTeams.find(team=>team.id===id));
   if(!a || !b) return null;
@@ -2225,8 +2370,14 @@ function advanceTournament(finished){
   const tournament = JSON.parse(JSON.stringify(finished.tournament));
   const [a,b] = tournament.playing;
   if(finished.scoreA===finished.scoreB){
-    tournament.waiting.push(a,b);
-    tournament.playing = tournament.waiting.splice(0,2);
+    if(tournament.waiting.length>=2){
+      tournament.waiting.push(a,b);
+      tournament.playing = tournament.waiting.splice(0,2);
+    } else if(tournament.waiting.length===1){
+      // only 3 teams: the side that stayed on longer (left) goes out, the waiting team comes in
+      tournament.waiting.push(a);
+      tournament.playing = [b, tournament.waiting.shift()];
+    }
   }else{
     const winner = finished.scoreA>finished.scoreB ? a : b;
     const loser = winner===a ? b : a;
@@ -2236,20 +2387,59 @@ function advanceTournament(finished){
   tournament.round++;
   return queuedMatch(tournament,finished.durationSec);
 }
-document.getElementById("confirmTournamentOrderBtn").addEventListener("click", ()=>{
-  if(matchState || (!adminMode && !refereeMode)) return;
-  if(namedTeams.length<4){ alert("Для очереди с заменой двух команд нужны минимум 4 команды. Добавьте составы."); return; }
-  const order = namedTeams.map((team,i)=>document.getElementById("tournamentOrder"+i).value);
-  if(order.some(id=>!namedTeams.some(team=>team.id===id)) || new Set(order).size!==namedTeams.length){
-    alert("Назначьте каждую команду на одно место: 1, 2, 3, 4. Команды не должны повторяться."); return;
+/* ---- "Who plays first?" picker: tap two teams, the rest wait in list order, then everything runs by itself ---- */
+let firstPick = [];
+let matchMinutes = 5;
+function renderFirstPick(){
+  const box = document.getElementById("firstPickBox");
+  if(!box) return;
+  firstPick = firstPick.filter(id=>namedTeams.some(tm=>tm.id===id));
+  if(namedTeams.length<2){
+    box.innerHTML = `<div class="mx-hint">Алдымен командалар тізімін қойыңыз (кемінде 2 команда) · Сначала вставьте составы (минимум 2 команды).</div>`;
+    return;
   }
-  const durationSec = clamp(Number(document.getElementById("matchDuration").value)||5,1,60)*60;
-  const endsAt = tournamentDeadline();
-  if(Date.now()>=endsAt){ alert("Турнир на сегодня завершён в 23:30."); return; }
-  const round = clamp(Math.floor(Number(document.getElementById("tournamentStartRound").value))||1,1,99);
-  matchState = queuedMatch({draw:order.slice(),playing:order.slice(0,2),waiting:order.slice(2),round,endsAt},durationSec);
-  saveMatchState(); renderMatch();
+  const label = tm=>`<span class="mx-dot" style="${teamVars(tm.color)}"></span>${escapeTeamText(`${tm.flag||""} ${tm.name}`.trim())}`;
+  const picked = firstPick.map(id=>namedTeams.find(tm=>tm.id===id));
+  const rest = namedTeams.filter(tm=>!firstPick.includes(tm.id));
+  box.innerHTML = `<div class="fp-grid">${namedTeams.map(tm=>{
+      const i = firstPick.indexOf(tm.id);
+      return `<button type="button" class="fp-team ${i>=0?"sel":""}" data-fp="${escapeTeamText(tm.id)}" style="${teamVars(tm.color)}">${label(tm)}${i>=0?`<span class="fp-badge">${i===0?"1-ші":"2-ші"}</span>`:""}</button>`;
+    }).join("")}</div>
+    ${picked.length===2 ? `<div class="fp-vs"><span>${label(picked[0])}</span><b>VS</b><span>${label(picked[1])}</span></div>
+      ${rest.length?`<div class="fp-queue">Кезекте · Ждут: ${rest.map(tm=>escapeTeamText(tm.name)).join(" → ")}</div>`:""}`
+      : `<div class="mx-hint" style="text-align:center;margin:12px 0;">Бірінші ойнайтын 2 команданы басыңыз · Нажмите на 2 команды, которые играют первыми</div>`}
+    <div class="fp-row">
+      <label>Матч, минут <input type="number" id="matchDuration" min="1" max="60" value="${matchMinutes}"></label>
+      <button type="button" class="mx-btn go" id="fpStartBtn" ${picked.length===2?"":"disabled"}>▶ Бастау · Начать</button>
+    </div>
+    <div class="mx-hint" style="text-align:center;">Жеңген қалады, жеңілген кезектің соңына барады. Тең болса — екеуі де шығады. Әр матч 2 голға дейін.</div>`;
+}
+document.getElementById("firstPickBox").addEventListener("click",(e)=>{
+  const tb = e.target.closest("[data-fp]");
+  if(tb){
+    const id = tb.dataset.fp;
+    if(firstPick.includes(id)) firstPick = firstPick.filter(x=>x!==id);
+    else firstPick = [...firstPick, id].slice(-2);
+    renderFirstPick();
+    return;
+  }
+  if(e.target.closest("#fpStartBtn")) startTournamentFromPick();
 });
+document.getElementById("firstPickBox").addEventListener("input",(e)=>{
+  if(e.target.id==="matchDuration") matchMinutes = clamp(Number(e.target.value)||5,1,60);
+});
+function startTournamentFromPick(){
+  if(matchState || (!adminMode && !refereeMode)) return;
+  if(firstPick.length!==2) return;
+  const endsAt = tournamentDeadline();
+  if(Date.now()>=endsAt){ alert("Бүгінгі турнир 23:30-да аяқталды · Турнир на сегодня завершён в 23:30."); return; }
+  const rest = namedTeams.map(tm=>tm.id).filter(id=>!firstPick.includes(id));
+  const order = [...firstPick, ...rest];
+  matchState = queuedMatch({draw:order.slice(),playing:firstPick.slice(),waiting:rest,round:1,endsAt}, matchMinutes*60);
+  matchState.startedAt = Date.now();   // the first match kicks off straight away
+  firstPick = [];
+  saveMatchState(); renderMatch();
+}
 document.getElementById("startQueuedMatchBtn").addEventListener("click", ()=>{
   if(closeExpiredTournament()) return;
   if(!matchState || matchState.startedAt!==null || (!adminMode && !refereeMode)) return;
@@ -2413,6 +2603,18 @@ function renderScorerList(q){
   });
 }
 document.getElementById("scorerSearch").addEventListener("input",(e)=>renderScorerList(e.target.value));
+document.getElementById("scorerNewBtn").addEventListener("click",()=>{
+  const src = scorerSourceMatch();
+  if(!src) return;
+  const typed = document.getElementById("scorerSearch").value.trim();
+  const name = prompt("Гол соққан ойыншының аты · Имя игрока, забившего гол:", typed);
+  if(!name) return;
+  const player = findOrCreatePlayer(name);
+  const teamId = currentGoalTeam==="A" ? src.teamAId : src.teamBId;
+  if(teamId) addPlayerToTeam(teamId, player);
+  confirmGoal(player.id);
+  renderCards();
+});
 document.getElementById("scorerCancelBtn").addEventListener("click", closeScorerModal);
 function confirmGoal(playerId){
   const ctx = goalEditCtx;
@@ -2468,51 +2670,153 @@ function finishMatch(automatic=false,finishedAt=Date.now(),stopTournament=false)
 }
 document.getElementById("finishMatchBtn").addEventListener("click", ()=>finishMatch());
 
+function goalMinute(g){ return Number.isFinite(g.atSec) && g.atSec>0 ? elapsedTime(g.atSec) : ""; }
 function goalLineHtml(g, gi, teamName, scope, mi){
   const p = allPlayers.find(x=>x.id===g.playerId);
-  const ctl = `<span class="goal-ctl match-control" data-scope="${scope}" data-mi="${mi}" data-idx="${gi}" data-action="change" title="${t("changeScorer")}">✎</span>`
-            + `<span class="goal-ctl match-control" data-scope="${scope}" data-mi="${mi}" data-idx="${gi}" data-action="del" title="${t("deleteGoal")}">✕</span>`;
+  const ctl = `<span class="ctl match-control"><span class="goal-ctl" data-scope="${scope}" data-mi="${mi}" data-idx="${gi}" data-action="change" title="${t("changeScorer")}">✎</span>`
+            + `<span class="goal-ctl" data-scope="${scope}" data-mi="${mi}" data-idx="${gi}" data-action="del" title="${t("deleteGoal")}">✕</span></span>`;
   const match = scope==="history" ? matchHistory[mi] : matchState;
   const color = g.team==="A" ? match?.teamAColor : match?.teamBColor;
-  return `<div class="goal-line" style="${teamVars(color)}">⚽ ${playerAvatarHtml(p,color)} <b>${escapeTeamText(p?p.name:"?")}</b> — ${teamLabelHtml(teamName,color)}${goalTimeLabel(g,match)} ${ctl}</div>`;
+  return `<div class="mx-goal" style="${teamVars(color)}"><span class="mn">${goalMinute(g)||"⚽"}</span>${playerAvatarHtml(p,color,"sm")} <b>${escapeTeamText(p?p.name:"?")}</b> ${teamLabelHtml(teamName,color)} ${ctl}</div>`;
+}
+
+/* ============ DAY TOP SCORER: computed from the latest game day in match history ============ */
+function renderDayScorer(){
+  const targets = ["dayScorerHome","dayScorerMatch"].map(id=>document.getElementById(id)).filter(Boolean);
+  const dayKey = ts => { const d=new Date(ts); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+  const played = matchHistory.filter(m=>m && Number.isFinite(m.startedAt));
+  if(!played.length){ targets.forEach(t=>t.innerHTML=""); return; }
+  const lastDay = played.reduce((a,m)=>dayKey(m.startedAt)>a?dayKey(m.startedAt):a, "");
+  const counts = {}, colorOf = {};
+  played.filter(m=>dayKey(m.startedAt)===lastDay).forEach(m=>(m.goals||[]).forEach(g=>{
+    counts[g.playerId]=(counts[g.playerId]||0)+1;
+    colorOf[g.playerId]= g.team==="A" ? m.teamAColor : m.teamBColor;
+  }));
+  const ranked = Object.entries(counts).map(([id,n])=>({p:allPlayers.find(x=>x.id===Number(id)),id:Number(id),n})).sort((a,b)=>b.n-a.n);
+  if(!ranked.length){ targets.forEach(t=>t.innerHTML=""); return; }
+  const top = ranked.filter(r=>r.n===ranked[0].n);
+  const [y,mo,d] = lastDay.split("-");
+  const goalsWord = n => LANG==="kk" ? "гол" : (n%10===1&&n%100!==11?"гол":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"гола":"голов"));
+  const rest = ranked.filter(r=>r.n<ranked[0].n).slice(0,3).map(r=>`${escapeTeamText(r.p?r.p.name:"?")} — ${r.n}`).join(" · ");
+  const html = `<div class="day-scorer">
+    <span class="ds-ball" aria-hidden="true">⚽</span>
+    <div class="ds-main">
+      <div class="ds-eyebrow">${LANG==="kk"?"Күннің бомбардирі":"Бомбардир дня"} · ${d}.${mo}.${y}</div>
+      <div class="ds-who">${top.map(r=>`<span class="ds-p">${playerAvatarHtml(r.p,colorOf[r.id])}<span>${escapeTeamText(r.p?r.p.name:"?")}</span></span>`).join("")}</div>
+      ${rest?`<div class="ds-rest">${LANG==="kk"?"Келесі":"Далее"}: ${rest}</div>`:""}
+    </div>
+    <div class="ds-goals">${top[0].n}<small>${goalsWord(top[0].n)}</small></div>
+  </div>`;
+  targets.forEach(t=>t.innerHTML=html);
+}
+/* ---- Day report (same layout as the PDF): KPIs, team table, scorers, all matches; older days folded ---- */
+const COLOR_NAMES = {"#ec407a":["Розовые","Қызғылт"],"#ec4899":["Розовые","Қызғылт"],"#e53935":["Красные","Қызыл"],"#1565c0":["Синие","Көк"],"#43a047":["Зелёные","Жасыл"],
+  "#ff7a1a":["Оранжевые","Қызғылт сары"],"#ffd400":["Жёлтые","Сары"],"#8e24aa":["Фиолетовые","Күлгін"],"#00acc1":["Бирюзовые","Көгілдір"],"#4fd1e8":["Голубые","Көгілдір"],
+  "#6d4c41":["Коричневые","Қоңыр"],"#212121":["Чёрные","Қара"],"#f5f5f5":["Белые","Ақ"]};
+function sideKey(m, side){
+  const id = m["team"+side+"Id"], name = m["team"+side+"Name"]||"", color = String(m["team"+side+"Color"]||"").toLowerCase();
+  if(id) return "id:"+id;
+  return /^[AB]$/i.test(name.trim()) ? "c:"+color : "n:"+name+"|"+color;
+}
+function sideName(m, side){
+  const name = (m["team"+side+"Name"]||"").trim(), color = String(m["team"+side+"Color"]||"").toLowerCase();
+  if(/^[AB]$/i.test(name) && COLOR_NAMES[color]) return COLOR_NAMES[color][LANG==="kk"?1:0];
+  return name || "?";
+}
+function cellTeam(m, side){
+  return `<span class="tmc"><i style="background:${safeTeamColor(m["team"+side+"Color"])}"></i>${escapeTeamText(sideName(m, side))}</span>`;
+}
+function dayKeyOf(ts){ const d=new Date(ts); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+function matchEditHtml(m, mi){
+  const goals = m.goals.length ? m.goals.map((g,gi)=>goalLineHtml(g, gi, sideName(m, g.team), "history", mi)).join("") : `<div class="mx-empty">${t("noGoals")}</div>`;
+  return `<div class="mx-edit">${goals}
+    <div class="mh-actions">
+      <span class="mh-btn" data-action="add" data-team="A" data-mi="${mi}">+ ⚽ ${escapeTeamText(sideName(m,"A"))}</span>
+      <span class="mh-btn" data-action="add" data-team="B" data-mi="${mi}">+ ⚽ ${escapeTeamText(sideName(m,"B"))}</span>
+      <span class="mh-btn danger" data-action="delete-match" data-mi="${mi}">🗑 ${t("deleteMatchBtn")}</span>
+    </div>
+    ${namedTeams.length ? `<div class="mh-actions">Командалар · Команды:
+      ${["A","B"].map(side=>`<select class="mh-team-sel" data-side="${side}" data-mi="${mi}">
+        ${namedTeams.some(tm=>tm.id===m["team"+side+"Id"]) ? "" : `<option value="">${escapeTeamText(sideName(m,side))}</option>`}
+        ${namedTeams.map(tm=>`<option value="${escapeTeamText(tm.id)}" ${tm.id===m["team"+side+"Id"]?"selected":""}>${escapeTeamText(`${teamColorEmoji(tm.color)} ${tm.name}`)}</option>`).join("")}
+      </select>`).join(" ")}</div>` : ""}
+  </div>`;
+}
+function dayReportHtml(items, withStats){
+  // items: [{m, mi}] sorted by start time
+  const valid = items.filter(({m})=>!(Number(m.elapsedSec)<10 && !(m.goals||[]).length));
+  const goalsTotal = valid.reduce((a,{m})=>a+(m.goals||[]).length,0);
+  let html = "";
+  if(withStats){
+    const tab = {}, scorers = {};
+    valid.forEach(({m})=>{
+      ["A","B"].forEach(side=>{
+        const k = sideKey(m, side);
+        const r = tab[k] || (tab[k] = {m, side, p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
+        const gf = side==="A"?m.scoreA:m.scoreB, ga = side==="A"?m.scoreB:m.scoreA;
+        r.p++; r.gf+=gf; r.ga+=ga;
+        if(gf>ga){ r.w++; r.pts+=3; } else if(gf===ga){ r.d++; r.pts+=1; } else r.l++;
+      });
+      (m.goals||[]).forEach(g=>{
+        const sc = scorers[g.playerId] || (scorers[g.playerId] = {n:0, colors:new Set()});
+        sc.n++; sc.colors.add(safeTeamColor(g.team==="A"?m.teamAColor:m.teamBColor));
+      });
+    });
+    const rows = Object.values(tab).sort((a,b)=>b.pts-a.pts || (b.gf-b.ga)-(a.gf-a.ga) || b.gf-a.gf);
+    html += `<div class="mx-kpis">
+      <div class="mx-kpi"><b>${valid.length}</b><span>матч</span></div>
+      <div class="mx-kpi"><b>${goalsTotal}</b><span>гол</span></div>
+      <div class="mx-kpi"><b>${valid.length?(goalsTotal/valid.length).toFixed(1):"0"}</b><span>гол / матч</span></div></div>`;
+    if(rows.length) html += `<h3 class="mx-h">Командалар кестесі · Таблица</h3><div class="mx-tbl-wrap"><table class="mx-tbl">
+      <tr><th>#</th><th>Команда</th><th>О</th><th>Ж</th><th>Т</th><th>Ұ</th><th class="hide-sm">Гол</th><th style="text-align:right">Ұпай</th></tr>
+      ${rows.map((r,i)=>`<tr class="${i===0?"lead":""}"><td class="pos">${i+1}</td><td>${cellTeam(r.m,r.side)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="hide-sm">${r.gf}–${r.ga}</td><td class="num">${r.pts}</td></tr>`).join("")}
+      </table></div>`;
+    const sc = Object.entries(scorers).sort((a,b)=>b[1].n-a[1].n);
+    if(sc.length){
+      const top = sc[0][1].n;
+      let pos=0, prev=null;
+      html += `<h3 class="mx-h">Бомбардирлер</h3><div class="mx-tbl-wrap"><table class="mx-tbl">
+        <tr><th>#</th><th>Ойыншы</th><th class="hide-sm"></th><th style="text-align:right">Гол</th></tr>
+        ${sc.map(([pid,v],i)=>{ if(v.n!==prev){pos=i+1;prev=v.n;}
+          const p = allPlayers.find(x=>x.id===Number(pid));
+          return `<tr><td class="pos">${pos}</td><td>${[...v.colors].map(c=>`<i style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;background:${c}"></i>`).join("")}<b>${escapeTeamText(p?p.name:"?")}</b></td><td class="bar hide-sm"><span style="width:${Math.round(v.n/top*100)}%"></span></td><td class="num">${v.n}</td></tr>`;
+        }).join("")}</table></div>`;
+    }
+  }
+  let no = 0;
+  html += `<h3 class="mx-h">Барлық матчтар · Все матчи</h3><div class="mx-tbl-wrap"><table class="mx-tbl">
+    <tr><th>#</th><th class="hide-sm">Уақыт</th><th>А</th><th></th><th>Б</th><th>Голдар</th><th class="match-control"></th></tr>
+    ${items.map(({m,mi})=>{
+      const skip = Number(m.elapsedSec)<10 && !(m.goals||[]).length;
+      if(!skip) no++;
+      const open = historyEditOpen.has(m.id);
+      const d = new Date(m.startedAt||m.finishedAt);
+      const goals = (m.goals||[]).length ? m.goals.map(g=>{
+        const p = allPlayers.find(x=>x.id===g.playerId);
+        return `<span class="g"><i style="background:${safeTeamColor(g.team==="A"?m.teamAColor:m.teamBColor)}"></i>${escapeTeamText(p?p.name:"?")}${goalMinute(g)?`<small>${goalMinute(g)}</small>`:""}</span>`;
+      }).join("") : `<span class="mx-empty">голсыз</span>`;
+      return `<tr style="${skip?"opacity:.5":""}"><td class="pos">${skip?"—":no}</td><td class="tm hide-sm">${pad2(d.getHours())}:${pad2(d.getMinutes())}</td>
+        <td>${cellTeam(m,"A")}</td><td class="sc">${m.scoreA} : ${m.scoreB}</td><td>${cellTeam(m,"B")}</td><td>${goals}</td>
+        <td class="ed match-control"><span class="mh-btn" data-action="toggle-edit" data-mi="${mi}">${open?"✓":"✎"}</span></td></tr>
+        ${open?`<tr class="edit"><td colspan="7">${matchEditHtml(m, mi)}</td></tr>`:""}`;
+    }).join("")}</table></div>`;
+  return html;
 }
 function renderMatchHistory(){
+  renderDayScorer();
   const wrap = document.getElementById("matchHistoryWrap");
-  if(!matchHistory.length){ wrap.innerHTML = `<div class="paste-hint">${t("noMatchesYet")}</div>`; return; }
-  wrap.innerHTML = matchHistory.map((m,mi)=>{
-    const dt = new Date(m.finishedAt);
-    const dateStr = `${String(dt.getDate()).padStart(2,"0")}.${String(dt.getMonth()+1).padStart(2,"0")} ${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`;
-    const open = historyEditOpen.has(m.id);
-    let goalsHtml;
-    if(open){
-      goalsHtml = (m.goals.length ? m.goals.map((g,gi)=>goalLineHtml(g, gi, g.team==="A"?m.teamAName:m.teamBName, "history", mi)).join("") : `<div class="goal-line">${t("noGoals")}</div>`)
-        + `<div class="mh-actions">
-             <span class="mh-btn match-control" data-action="add" data-team="A" data-mi="${mi}">+ ⚽ ${m.teamAName}</span>
-             <span class="mh-btn match-control" data-action="add" data-team="B" data-mi="${mi}">+ ⚽ ${m.teamBName}</span>
-             <span class="mh-btn danger match-control" data-action="delete-match" data-mi="${mi}">🗑 ${t("deleteMatchBtn")}</span>
-           </div>`
-        + (namedTeams.length ? `<div class="mh-actions match-control">Команды матча:
-             ${["A","B"].map(side=>`<select class="mh-team-sel" data-side="${side}" data-mi="${mi}">
-               ${namedTeams.some(tm=>tm.id===m["team"+side+"Id"]) ? "" : `<option value="">${escapeTeamText(m["team"+side+"Name"])}</option>`}
-               ${namedTeams.map(tm=>`<option value="${escapeTeamText(tm.id)}" ${tm.id===m["team"+side+"Id"]?"selected":""}>${escapeTeamText(`${teamColorEmoji(tm.color)} ${tm.name}`)}</option>`).join("")}
-             </select>`).join(" ")}
-           </div>` : "");
-    } else {
-      goalsHtml = m.goals.length ? m.goals.map(g=>{
-        const p = allPlayers.find(x=>x.id===g.playerId);
-        const teamName = g.team==="A" ? m.teamAName : m.teamBName;
-        const color = g.team==="A" ? m.teamAColor : m.teamBColor;
-        return `<span class="mh-goal">⚽ ${playerAvatarHtml(p,color,"sm")} ${escapeTeamText(p?p.name:"?")} (${teamLabelHtml(teamName,color)})${goalTimeLabel(g,m)}</span>`;
-      }).join("") : t("noGoals");
-    }
-    return `<div class="match-history-item">
-      <div class="match-history-head">
-        <span>${teamLabelHtml(m.teamAName,m.teamAColor)} ${m.scoreA} - ${m.scoreB} ${teamLabelHtml(m.teamBName,m.teamBColor)}</span>
-        <span class="mh-date">${dateStr} <span class="mh-btn match-control" data-action="toggle-edit" data-mi="${mi}">✎ ${open?t("doneEditBtn"):t("editMatchBtn")}</span></span>
-      </div>
-      <div class="match-history-goals">${goalsHtml}</div>
-      <div class="mh-date">${LANG==="kk"?"Матч ұзақтығы":"Длительность матча"}: ${Number.isFinite(m.elapsedSec)?elapsedTime(m.elapsedSec):"—"}</div>
-    </div>`;
+  if(!matchHistory.length){ wrap.innerHTML = `<div class="mx-empty">${t("noMatchesYet")}</div>`; return; }
+  const days = {};
+  matchHistory.forEach((m,mi)=>{ const k = dayKeyOf(m.startedAt||m.finishedAt); (days[k] = days[k] || []).push({m,mi}); });
+  const keys = Object.keys(days).sort().reverse();
+  const title = k=>{ const [y,mo,d]=k.split("-"); return `${d}.${mo}.${y}`; };
+  wrap.innerHTML = keys.map((k,i)=>{
+    const items = days[k].sort((a,b)=>(a.m.startedAt||a.m.finishedAt)-(b.m.startedAt||b.m.finishedAt));
+    const goals = items.reduce((a,{m})=>a+(m.goals||[]).length,0);
+    const head = `<b>${title(k)}</b><span>${items.length} матч · ${goals} гол</span>`;
+    return i===0
+      ? `<div class="mx-dayhead">${head}</div>${dayReportHtml(items, true)}`
+      : `<details class="mx-older"><summary>${title(k)} · ${items.length} матч · ${goals} гол</summary><div style="margin-top:10px;">${dayReportHtml(items, true)}</div></details>`;
   }).join("");
 }
 document.getElementById("matchContent").addEventListener("click",(e)=>{
@@ -2590,51 +2894,47 @@ function renderMatchRosters(){
 }
 
 function renderMatch(){
-  renderTournamentOrderInputs();
-  renderSwatchesInline();
   renderNamedTeamsList();
-  populateSavedTeamSelects();
   const hasMatch = !!matchState;
-  if(!matchState?.tournament || (!adminMode && !refereeMode)) renderTournamentFix(); // closes a stale correction panel
-  document.getElementById("matchSetupBox").style.display = hasMatch ? "none" : "flex";
+  const canRun = adminMode || refereeMode;
+  if(!matchState?.tournament || !canRun) renderTournamentFix(); // closes a stale correction panel
+  document.getElementById("matchSetupBox").style.display = hasMatch ? "none" : "block";
+  if(!hasMatch) renderFirstPick();
   document.getElementById("matchLive").style.display = hasMatch ? "block" : "none";
+  document.getElementById("mxLiveGoalsCard").style.display = hasMatch && matchState.goals.length ? "block" : "none";
   if(hasMatch){
     const tournament = matchState.tournament;
-    const teamLabel = id=>{
-      const team = namedTeams.find(team=>team.id===id);
-      const number = tournament.draw.indexOf(id)+1;
-      return teamLabelHtml(`№${number} ${team?.name || "Команда"}`,team?.color);
-    };
-    document.getElementById("tournamentQueue").innerHTML = tournament
-      ? `Матч №${tournament.round} · Следующие: ${tournament.waiting.map(teamLabel).join(" → ")}` : "";
+    document.getElementById("mxRound").textContent = tournament ? `Матч №${tournament.round}` : "Матч";
+    document.getElementById("tournamentQueue").innerHTML = tournament && tournament.waiting.length
+      ? `<span>Келесі · Далее:</span>${tournament.waiting.map(id=>{
+          const tm = namedTeams.find(x=>x.id===id);
+          return `<span class="q-chip"><i style="background:${safeTeamColor(tm?.color)}"></i>${escapeTeamText(tm?.name||"?")}</span>`;
+        }).join("<span>→</span>")}` : "";
     const pending = matchState.startedAt===null;
     document.getElementById("startQueuedMatchBtn").style.display = pending ? "inline-block" : "none";
     const pauseBtn = document.getElementById("pauseMatchBtn");
     pauseBtn.style.display = pending ? "none" : "inline-block";
-    pauseBtn.textContent = matchState.pausedAt ? "▶ Продолжить" : "⏸ Пауза";
-    pauseBtn.classList.toggle("resume", !!matchState.pausedAt);
-    document.getElementById("matchPausedLabel").style.display = matchState.pausedAt ? "block" : "none";
+    pauseBtn.textContent = matchState.pausedAt ? "▶ Жалғастыру" : "⏸ Пауза";
+    document.getElementById("finishMatchBtn").style.display = pending ? "none" : "inline-block";
+    document.getElementById("matchPausedLabel").style.display = matchState.pausedAt ? "inline" : "none";
     document.getElementById("endTournamentBtn").style.display = tournament ? "inline-block" : "none";
     document.getElementById("fixTournamentBtn").style.display = tournament ? "inline-block" : "none";
-    document.getElementById("teamABtn").disabled = pending;
-    document.getElementById("teamBBtn").disabled = pending;
-    document.getElementById("finishMatchBtn").disabled = pending;
-    document.getElementById("dotTeamA").style.background = matchState.teamAColor;
-    document.getElementById("dotTeamB").style.background = matchState.teamBColor;
-    document.getElementById("nameTeamA").textContent = matchState.teamAName;
-    document.getElementById("nameTeamB").textContent = matchState.teamBName;
-    setTeamVars(document.getElementById("teamABtn"), matchState.teamAColor);
-    setTeamVars(document.getElementById("teamBBtn"), matchState.teamBColor);
-    document.getElementById("matchScore").textContent = `${matchState.scoreA} - ${matchState.scoreB}`;
-    const roLabel = document.getElementById("teamLabelsReadonly");
-    roLabel.style.display = (adminMode || refereeMode) ? "none" : "flex";
-    roLabel.innerHTML = `<span><span class="jersey-dot" style="background:${matchState.teamAColor};display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;"></span>${matchState.teamAName}</span><span><span class="jersey-dot" style="background:${matchState.teamBColor};display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;"></span>${matchState.teamBName}</span>`;
-    const goalsWrap = document.getElementById("matchGoalsLive");
-    goalsWrap.innerHTML = matchState.goals.map((g,gi)=>
-      goalLineHtml(g, gi, g.team==="A" ? matchState.teamAName : matchState.teamBName, "live", 0)
+    ["A","B"].forEach(side=>{
+      const btn = document.getElementById("team"+side+"Btn");
+      btn.disabled = pending || !canRun;
+      setTeamVars(btn, matchState["team"+side+"Color"]);
+      document.getElementById("dotTeam"+side).style.background = safeTeamColor(matchState["team"+side+"Color"]);
+      document.getElementById("nameTeam"+side).textContent = sideName(matchState, side);
+    });
+    document.getElementById("matchScore").textContent = `${matchState.scoreA} : ${matchState.scoreB}`;
+    document.getElementById("matchGoalsLive").innerHTML = matchState.goals.map((g,gi)=>
+      goalLineHtml(g, gi, sideName(matchState, g.team), "live", 0)
     ).join("");
     renderMatchRosters();
     tickMatch();
+  } else {
+    document.getElementById("matchRosters").innerHTML = "";
+    document.getElementById("matchRosters").style.display = "none";
   }
   renderMatchHistory();
 }
